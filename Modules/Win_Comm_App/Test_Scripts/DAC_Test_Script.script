@@ -1,0 +1,41 @@
+# This is a test Script for testing the DAC board via the CPU_Board_Emulator hardware.
+# Script Language
+
+# The pound character is used for comments
+# The Exclamation character is used to by the script language processor for specialized commands.
+# Example: !Delay 100 (is in seconds)
+# See source code for a more detailed list of commands.
+
+
+
+GetDeviceType
+!delay 1
+
+# the cal value needs to be 3 decimal digitals long
+SETCALVALUE 5.147		
+
+# Turn on all the DAC Channels on one at a time.
+
+WriteChannel 1 1.234
+!delay 1
+ADCReadChannel 1
+!delay 1
+DACReadChannel 1
+!delay 1
+WriteChannel 2 1.000
+!delay 1
+WriteChannel 3 1.000
+!delay 1
+WriteChannel 4 1.000
+!delay 1
+WriteChannel 5 1.000
+!delay 1
+WriteChannel 6 1.000
+!delay 1
+WriteChannel 7 1.000
+!delay 1
+WriteChannel 8 1.000
+!delay 1
+#Done!
+
+

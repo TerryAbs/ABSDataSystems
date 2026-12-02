@@ -202,23 +202,6 @@ GenerateClassCluster=0
 DocumentUniqueId=HXXJOZCI
 
 [Document10]
-DocumentPath=6502_CPU_MainBoard_PCB_V1_2.PcbDoc
-AnnotationEnabled=1
-AnnotateStartValue=1
-AnnotationIndexControlEnabled=0
-AnnotateSuffix=
-AnnotateScope=All
-AnnotateOrder=-1
-DoLibraryUpdate=1
-DoDatabaseUpdate=1
-ClassGenCCAutoEnabled=1
-ClassGenCCAutoRoomEnabled=1
-ClassGenNCAutoScope=None
-DItemRevisionGUID=
-GenerateClassCluster=0
-DocumentUniqueId=KIMMJEGX
-
-[Document11]
 DocumentPath=6502_CPU_MainBoard_PCB_V1_2.PcbLib
 AnnotationEnabled=1
 AnnotateStartValue=1
@@ -235,7 +218,7 @@ DItemRevisionGUID=
 GenerateClassCluster=0
 DocumentUniqueId=
 
-[Document12]
+[Document11]
 DocumentPath=CPU_Board_V1_2.IntLib
 AnnotationEnabled=1
 AnnotateStartValue=1
@@ -251,6 +234,23 @@ ClassGenNCAutoScope=None
 DItemRevisionGUID=
 GenerateClassCluster=0
 DocumentUniqueId=
+
+[Document12]
+DocumentPath=6502_CPU_MainBoard_PCB_V1_2.PcbDoc
+AnnotationEnabled=1
+AnnotateStartValue=1
+AnnotationIndexControlEnabled=0
+AnnotateSuffix=
+AnnotateScope=All
+AnnotateOrder=-1
+DoLibraryUpdate=1
+DoDatabaseUpdate=1
+ClassGenCCAutoEnabled=1
+ClassGenCCAutoRoomEnabled=1
+ClassGenNCAutoScope=None
+DItemRevisionGUID=
+GenerateClassCluster=0
+DocumentUniqueId=KIMMJEGX
 
 [GeneratedDocument1]
 DocumentPath=Project Outputs for CPU_Board_V1_2\Gerber\6502_CPU_MainBoard_PCB_V1_2.1

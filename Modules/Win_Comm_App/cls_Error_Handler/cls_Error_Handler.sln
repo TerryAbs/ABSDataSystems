@@ -1,0 +1,20 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 10.00
+# Visual Studio 2008
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "cls_Error_Handler", "cls_Error_Handler.csproj", "{C0F3901B-CAC7-4F24-A1C6-F2AE333E18DC}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{C0F3901B-CAC7-4F24-A1C6-F2AE333E18DC}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{C0F3901B-CAC7-4F24-A1C6-F2AE333E18DC}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{C0F3901B-CAC7-4F24-A1C6-F2AE333E18DC}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{C0F3901B-CAC7-4F24-A1C6-F2AE333E18DC}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+EndGlobal

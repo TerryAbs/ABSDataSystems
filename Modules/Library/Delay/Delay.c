@@ -5,7 +5,7 @@
  * Created: 10/1/2023 11:26:41 AM
  * Author: TERRY SCHEVKER
  *		   ABS Data Systems, Inc.
- *		   terry@absdatasystems.com
+ *		   author@example.com
  */
  // These are a wrapper function to the Library calls.
  // I probably should create these as Macro's

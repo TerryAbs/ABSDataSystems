@@ -10,7 +10,7 @@ Real Time Clock.
 
 Written by:	Terry D. Schevker
 ABS Data Systems, Inc
-terry@absdatasystems.com
+author@example.com
 */
 
 /**

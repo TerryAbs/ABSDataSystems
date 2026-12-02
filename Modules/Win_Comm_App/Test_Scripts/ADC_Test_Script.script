@@ -1,0 +1,43 @@
+# This is a test Script for testing the ADC board via the CPU_Board_Emulator hardware.
+# Script Language
+
+# The pound character is used for comments
+# The Exclamation character is used to by the script language processor for specialized commands.
+# Example: !Delay 100 (is in seconds)
+# See source code for a more detailed list of commands.
+
+
+
+GetDeviceType
+!delay 1
+GetVersion
+!delay 1
+
+# the cal value needs to be 3 decimal digitals long
+SETCALVALUE 2.571
+
+# Turn on all the ADC Channel one at a time.
+
+ReadChannel 1
+!delay 1
+ReadChannel 2
+!delay 1
+ReadChannel 3
+!delay 1
+ReadChannel 4
+!delay 1
+ReadChannel 5
+!delay 1
+ReadChannel 6
+!delay 1
+ReadChannel 7
+!delay 1
+ReadChannel 8
+!delay 1
+ReadChannel 9
+!delay 1
+ReadChannel 10
+!delay 1
+#Done!
+
+

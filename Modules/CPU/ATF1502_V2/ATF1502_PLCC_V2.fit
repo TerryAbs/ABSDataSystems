@@ -1,0 +1,349 @@
+Atmel ATF1502 Fitter Version 1918 ,running Sat Nov 21 12:48:12 2026
+
+
+
+
+fit1502 D:\ABS_MutipleProcessorComputer\Firmware\CPU\ATF1502_V2\ATF1502_PLCC_V2.tt2
+-CUPL 
+-device PLCC44
+-tech ATF1502AS
+-JTAG ON
+
+****** Initial fitting strategy and property ******
+ Netlist_in_file = ATF1502_PLCC_V2.tt2
+ Netlist_out_file = ATF1502_PLCC_V2.tt3
+ Jedec_file = ATF1502_PLCC_V2.jed
+ Vector_file = ATF1502_PLCC_V2.tmv
+ verilog_file = ATF1502_PLCC_V2.vt
+ Log_file = ATF1502_PLCC_V2.fit
+ Device_name = PLCC44
+ Tech_name = ATF1502AS 
+ Package_type = PLCC
+ Preassignment = try 
+ Security_mode = OFF
+ Pin-Keeper = OFF
+ supporter = CUPL
+ optimize = ON
+ Xor_synthesis = OFF
+ Foldback_logic = OFF
+ Cascade_logic = OFF
+ Output_fast = ON
+ *******************************
+ Power down pin 1 = OFF
+ Power down pin 2 = OFF
+ power_reset = OFF
+ JTAG = ON
+ TDI pullup = OFF
+ TMS pullup = OFF
+ MC_power = OFF
+ Open_collector = OFF
+ ITD0 = ON
+ ITD1 = ON
+ ITD2 = ON
+ Fast_inlatch = off
+ Latch_synthesis = off 
+ Push_gate = on 
+ Verilog_sim = off 
+ VHDL_sim = off 
+ Out_Edif = off 
+ Logic Doubling = off 
+ ****** End of fitting strategy and property ******
+---------------------------------------------------------
+ Fitter_Pass 1, Preassign = KEEP, LOGIC_DOUBLING : OFF 
+ ... 
+
+Performing global Output Enable pin assignments ...
+
+Performing global pin assignments ...
+--------------------------------------
+
+
+
+Final global control pins assignment (if applicable)...
+-------------------------------------------------------
+
+
+
+Performing input pin pre-assignments ...
+------------------------------------
+JLNK assigned to pin  2
+PGREN assigned to pin  1
+
+Attempt to place floating signals ...
+------------------------------------
+RWB is placed at pin 4 (MC 1)
+TDI is placed at pin 7 (MC 4)
+PGM is placed at pin 8 (MC 5)
+PGRCS is placed at pin 9 (MC 6)
+RDY is placed at pin 11 (MC 7)
+BE is placed at pin 12 (MC 8)
+TMS is placed at pin 13 (MC 9)
+PSCCS is placed at pin 14 (MC 10)
+PD3 is placed at pin 16 (MC 11)
+PD2 is placed at pin 17 (MC 12)
+PD1 is placed at pin 18 (MC 13)
+PD0 is placed at pin 19 (MC 14)
+RAMCE is placed at pin 20 (MC 15)
+RAMOE is placed at pin 21 (MC 16)
+PHI2 is placed at pin 41 (MC 17)
+A10_7 is placed at pin 40 (MC 18)
+A14_11 is placed at pin 39 (MC 19)
+TDO is placed at pin 38 (MC 20)
+A0 is placed at pin 37 (MC 21)
+A6 is placed at pin 36 (MC 22)
+A5 is placed at pin 34 (MC 23)
+A4 is placed at pin 33 (MC 24)
+TCK is placed at pin 32 (MC 25)
+A3 is placed at pin 31 (MC 26)
+A2 is placed at pin 29 (MC 27)
+A1 is placed at pin 28 (MC 28)
+A15 is placed at pin 27 (MC 29)
+ROMOE is placed at pin 26 (MC 30)
+INTCS is placed at pin 25 (MC 31)
+ROMCE is placed at pin 24 (MC 32)
+
+                                    P              A  
+                                 J  G           P  1  
+                           R  V  L  R        G  H  0  
+                     N  N  W  C  N  E  N  N  N  I  _  
+                     C  C  B  C  K  N  C  C  D  2  7  
+                 +------------------------------------+
+                 |   6  5  4  3  2  1 44 43 42 41 40  |
+              TDI| 7                               39 |A14_11
+              PGM| 8                               38 |TDO
+            PGRCS| 9                               37 |A0
+              GND| 10                              36 |A6
+              RDY| 11            ATF1502           35 |VCC
+               BE| 12         44-Lead PLCC         34 |A5
+              TMS| 13                              33 |A4
+            PSCCS| 14                              32 |TCK
+              VCC| 15                              31 |A3
+              PD3| 16                              30 |GND
+              PD2| 17                              29 |A2
+                 |  18 19 20 21 22 23 24 25 26 27 28  |
+                 +------------------------------------+
+                     P  P  R  R  G  V  R  I  R  A  A  
+                     D  D  A  A  N  C  O  N  O  1  1  
+                     1  0  M  M  D  C  M  T  M  5     
+                           C  O        C  C  O        
+                           E  E        E  S  E        
+
+
+
+
+VCC = Supply Voltage pin for the device core
+
+GND = GND pin which must be connected to ground
+
+TMS,TDI,TDO,TDI = JTAG pins reserved for JTAG interface
+
+NC = Unused I/O pins which must be unconnected on the board
+
+Universal-Interconnect-Multiplexer assignments
+------------------------------------------------
+FanIn assignment for block A [15]
+{
+A6,A5,A4,A0,A10_7,A14_11,A15,A2,A1,A3,
+JLNK,
+PGM,PHI2,PGREN,
+RWB,
+}
+Multiplexer assignment for block A
+A6			(MC4	P)   : MUX 0		Ref (B22p)
+A5			(MC3	P)   : MUX 4		Ref (B23p)
+PGM			(MC7	P)   : MUX 5		Ref (A5p)
+A4			(MC2	P)   : MUX 6		Ref (B24p)
+A0			(MC14	P)   : MUX 8		Ref (B21p)
+A10_7			(MC5	P)   : MUX 10		Ref (B18p)
+PHI2			(MC8	P)   : MUX 13		Ref (B17p)
+A14_11			(MC6	P)   : MUX 14		Ref (B19p)
+RWB			(MC9	P)   : MUX 15		Ref (A1p)
+PGREN			(MC15	FB)  : MUX 20		Ref (GCLR)
+A15			(MC1	P)   : MUX 22		Ref (B29p)
+JLNK			(MC10	FB)  : MUX 30		Ref (OE2)
+A2			(MC11	P)   : MUX 31		Ref (B27p)
+A1			(MC13	P)   : MUX 32		Ref (B28p)
+A3			(MC12	P)   : MUX 34		Ref (B26p)
+
+FanIn assignment for block B [14]
+{
+A6,A5,A4,A0,A10_7,A14_11,A15,A2,A1,A3,
+JLNK,
+PGM,PHI2,
+RWB,
+}
+Multiplexer assignment for block B
+A6			(MC4	P)   : MUX 0		Ref (B22p)
+A5			(MC3	P)   : MUX 4		Ref (B23p)
+PGM			(MC7	P)   : MUX 5		Ref (A5p)
+A4			(MC2	P)   : MUX 6		Ref (B24p)
+A0			(MC14	P)   : MUX 8		Ref (B21p)
+A10_7			(MC5	P)   : MUX 10		Ref (B18p)
+PHI2			(MC8	P)   : MUX 13		Ref (B17p)
+A14_11			(MC6	P)   : MUX 14		Ref (B19p)
+RWB			(MC9	P)   : MUX 15		Ref (A1p)
+A15			(MC1	P)   : MUX 22		Ref (B29p)
+JLNK			(MC10	FB)  : MUX 30		Ref (OE2)
+A2			(MC11	P)   : MUX 31		Ref (B27p)
+A1			(MC13	P)   : MUX 32		Ref (B28p)
+A3			(MC12	P)   : MUX 34		Ref (B26p)
+
+Creating JEDEC file D:\ABS_MutipleProcessorComputer\Firmware\CPU\ATF1502_V2\ATF1502_PLCC_V2.jed ...
+
+PLCC44 programmed logic:
+-----------------------------------
+BE = PGM;
+
+!INTCS = (!A0 & A1 & A2 & A3 & A4 & A5 & A6 & !A15 & !A10_7 & !A14_11 & JLNK);
+
+PD0 = A0;
+
+PD1 = A1;
+
+PD3 = A3;
+
+!PGRCS = ((A0 & A1 & A2 & A3 & A4 & A5 & A6 & !A15 & !A10_7 & !A14_11 & JLNK)
+	# (!PGM & !PGREN));
+
+PD2 = A2;
+
+RAMCE = (A15
+	# (A4 & A5 & A6 & !A10_7 & !A14_11)
+	# (PGM & !PHI2 & !RWB)
+	# !JLNK);
+
+RAMOE = (A15
+	# (A4 & A5 & A6 & !A10_7 & !A14_11)
+	# !RWB
+	# !JLNK);
+
+!PSCCS = ((A4 & A5 & A6 & !A15 & !A10_7 & !A14_11 & JLNK & !A2)
+	# (A4 & A5 & A6 & !A15 & !A10_7 & !A14_11 & JLNK & !A3)
+	# (!A1 & A4 & A5 & A6 & !A15 & !A10_7 & !A14_11 & JLNK));
+
+ROMCE = ((PGM & !PHI2 & !RWB)
+	# !A15
+	# !JLNK);
+
+!ROMOE = (A15 & JLNK & RWB);
+
+RDY = JLNK;
+
+
+PLCC44 Pin/Node Placement:
+------------------------------------
+Pin 1  = PGREN;
+Pin 2  = JLNK;
+Pin 4  = RWB; /* MC 1 */
+Pin 7  = TDI; /* MC 4 */
+Pin 8  = PGM; /* MC 5 */
+Pin 9  = PGRCS; /* MC 6 */
+Pin 11 = RDY; /* MC  7 */
+Pin 12 = BE; /* MC  8 */
+Pin 13 = TMS; /* MC  9 */
+Pin 14 = PSCCS; /* MC 10 */ 
+Pin 16 = PD3; /* MC 11 */ 
+Pin 17 = PD2; /* MC 12 */ 
+Pin 18 = PD1; /* MC 13 */ 
+Pin 19 = PD0; /* MC 14 */ 
+Pin 20 = RAMCE; /* MC 15 */ 
+Pin 21 = RAMOE; /* MC 16 */ 
+Pin 24 = ROMCE; /* MC 32 */ 
+Pin 25 = INTCS; /* MC 31 */ 
+Pin 26 = ROMOE; /* MC 30 */ 
+Pin 27 = A15; /* MC 29 */ 
+Pin 28 = A1; /* MC 28 */ 
+Pin 29 = A2; /* MC 27 */ 
+Pin 31 = A3; /* MC 26 */ 
+Pin 32 = TCK; /* MC 25 */ 
+Pin 33 = A4; /* MC 24 */ 
+Pin 34 = A5; /* MC 23 */ 
+Pin 36 = A6; /* MC 22 */ 
+Pin 37 = A0; /* MC 21 */ 
+Pin 38 = TDO; /* MC 20 */ 
+Pin 39 = A14_11; /* MC 19 */ 
+Pin 40 = A10_7; /* MC 18 */ 
+Pin 41 = PHI2; /* MC 17 */ 
+
+** Resource Usage **
+
+
+DCERP Field = Summary of Allocations.
+|||||
+|||||_Preset [p,-]       ==  p = PT preset, - No Preset.
+||||
+||||__Reset [g,r,-]      ==  g= Global AR, r = PT reset, - No reset.
+|||
+|||___Clock Enable [e,-] ==  e = Product Term, - always enabled.
+||
+||____Clock [c,g,-],     ==  c = Product term, g = Global term, - No Clock.
+|
+|_____Type [C,D,L,T],    ==  Register type C= combin, D=dff, L=latch, T=tff.
+
+For input only = INPUT.
+
+
+SO Pin Options Field = Summary of Allocations.
+||
+||_OpenCol [o,-]      ==  o = Open Collector enabled, - CMOS drive.
+|
+|__Slew [s,f]         ==  Output Slew/Drive rate, s = slow/low, f = fast/hi drive.
+
+
+MCell Pin# Oe   PinDrive  DCERP  FBDrive  DCERP  Foldback  CascadeOut     TotPT SO
+MC1   4    --   RWB       INPUT  --              --        --             0     f- 
+MC2   5         --               --              --        --             0     f- 
+MC3   6         --               --              --        --             0     f- 
+MC4   7    --   TDI       INPUT  --              --        --             0     f- 
+MC5   8    --   PGM       INPUT  --              --        --             0     f- 
+MC6   9    on   PGRCS     C----  --              --        --             2     f- 
+MC7   11   on   RDY       C----  --              --        --             1     f- 
+MC8   12   on   BE        C----  --              --        --             1     f- 
+MC9   13   --   TMS       INPUT  --              --        --             0     f- 
+MC10  14   on   PSCCS     C----  --              --        --             3     f- 
+MC11  16   on   PD3       C----  --              --        --             1     f- 
+MC12  17   on   PD2       C----  --              --        --             1     f- 
+MC13  18   on   PD1       C----  --              --        --             1     f- 
+MC14  19   on   PD0       C----  --              --        --             1     f- 
+MC15  20   on   RAMCE     C----  --              --        --             4     f- 
+MC16  21   on   RAMOE     C----  --              --        --             4     f- 
+MC17  41   --   PHI2      INPUT  --              --        --             0     f- 
+MC18  40   --   A10_7     INPUT  --              --        --             0     f- 
+MC19  39   --   A14_11    INPUT  --              --        --             0     f- 
+MC20  38   --   TDO       C----  --              --        --             0     f- 
+MC21  37   --   A0        INPUT  --              --        --             0     f- 
+MC22  36   --   A6        INPUT  --              --        --             0     f- 
+MC23  34   --   A5        INPUT  --              --        --             0     f- 
+MC24  33   --   A4        INPUT  --              --        --             0     f- 
+MC25  32   --   TCK       INPUT  --              --        --             0     f- 
+MC26  31   --   A3        INPUT  --              --        --             0     f- 
+MC27  29   --   A2        INPUT  --              --        --             0     f- 
+MC28  28   --   A1        INPUT  --              --        --             0     f- 
+MC29  27   --   A15       INPUT  --              --        --             0     f- 
+MC30  26   on   ROMOE     C----  --              --        --             1     f- 
+MC31  25   on   INTCS     C----  --              --        --             1     f- 
+MC32  24   on   ROMCE     C----  --              --        --             3     f- 
+MC0   2         JLNK      INPUT  --              --        --             0     f- 
+MC0   1         PGREN     INPUT  --              --        --             0     f- 
+MC0   44        --               --              --        --             0     f- 
+MC0   43        --               --              --        --             0     f- 
+
+Logic Array Block			Macro Cells	I/O Pins	Foldbacks	TotalPT	FanIN		Cascades
+A: MC1	- MC16		10/16(62%)	14/16(87%)	0/16(0%)	19/80(23%)	15/40(37%)	0
+B: MC17	- MC32		4/16(25%)	16/16(100%)	0/16(0%)	5/80(6%)	14/40(35%)	0
+
+Total dedicated input used:	2/4 	(50%)
+Total I/O pins used		30/32 	(93%)
+Total Macro cells used 		14/32 	(43%)
+Total Flip-Flop used 		0/32 	(0%)
+Total Foldback logic used 	0/32 	(0%)
+Total Nodes+FB/MCells 		14/32 	(43%)
+Total cascade used 		0
+Total input pins 			18
+Total output pins 		14
+Total Pts 				24
+Creating pla file D:\ABS_MutipleProcessorComputer\Firmware\CPU\ATF1502_V2\ATF1502_PLCC_V2.tt3 with 0 inputs 0 outputs, 0 pins 0 nodes and 0 pterms...
+
+----------------  End fitter, Design FITS
+$Device PLCC44 fits; JTAG ON; Secure OFF
+FIT1502 completed in 0.00 seconds

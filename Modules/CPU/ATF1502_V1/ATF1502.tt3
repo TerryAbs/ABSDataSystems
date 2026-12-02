@@ -1,0 +1,24 @@
+#$ TOOL CUPL Atmel 1502 1.8.7.8
+#$ MODULE ATF1502
+#$ JEDECFILE ATF1502
+#$ PINS 25 BE:12 Int_Cntrl_CS:25 PCS_D0:19 PCS_D1:18 PCS_D2:17 PCS_D3:16 PGR_CS:6 PSC_Cntr_CS:14 RAM_nCE:20 RAM_nOE:21 RDY:11 ROM_nCE:24 ROM_nOE:26 A0:37 A1:28 A2:29 A3:31 A4:33 A5:34 A6:36 A15:27 A10_A7:40 A14_A11:39 PGM_Mode:8 RBW:4 
+#$ NODES 0 
+.type fr
+.i 15
+.o 15
+.ilb A0 A1 A2 A3 A4 A5 A6 A15 A10_A7 A14_A11 PGM_Mode RBW Int_Cntrl_CS PGR_CS PSC_Cntr_CS
+.ob BE Int_Cntrl_CS PCS_D0 PCS_D1 PCS_D2 PCS_D3 PGR_CS PSC_Cntr_CS RAM_nCE RAM_nOE RDY ROM_nCE ROM_nCE.OE ROM_nOE ROM_nOE.OE
+.p 12
+01111110001----	~0~~~~~~~~~~~~~
+1--------------	~~1~~~~~~~~~~~~
+----------1----	1~~~~~~~~~1~1~1
+-1-------------	~~~1~~~~~~~~~~~
+--1------------	~~~~1~~~~~~~~~~
+---1-----------	~~~~~1~~~~~~~~~
+11111110001----	~~~~~~0~~~~~~~~
+-------0-------	~~~~~~~~~~~1~~~
+-------1---1---	~~~~~~~~~~~~~0~
+----1110001-11-	~~~~~~~0~~~~~~~
+-------0--1-111	~~~~~~~~0~~~~~~
+-------0--11111	~~~~~~~~~0~~~~~
+.end

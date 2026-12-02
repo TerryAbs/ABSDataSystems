@@ -4,7 +4,7 @@
 
 	Written by:	Terry D. Schevker
 				ABS Data Systems, Inc
-				terry@absdatasystems.com
+				author@example.com
 
 	The AVR64DD32 part does not have a real time clock. What it have is real time counter.
 	This code uses the RTC hardware as the timer to update the internal clock information.

@@ -1,0 +1,77 @@
+ !LoadImage D:\ABS_MutipleProcessorComputer\Firmware\Win_Comm_App\Test_Scripts\TestImage.bmp
+
+# This is a test Script for testing the Graphics Display board via the CPU_Board_Emulator hardware.
+# Script Language
+
+# The pound character is used for comments
+# The Exclamation character is used to by the script language processor for specialized commands.
+# Example: !Delay 100 (is in seconds)
+# See source code for a more detailed list of commands.
+
+
+GetDeviceType
+!delay 1
+
+!LoadImage D:\ABS_MutipleProcessorComputer\Firmware\Win_Comm_App\Test_Scripts\TestImage.bmp
+
+MGSETRGB 255 255 255
+!delay 1
+
+MGPRINTAT 0 2 0 0 "Terry"
+!delay 1
+
+MGPRINTCENTERED 15 0 0 "Line 5"
+!delay 1
+
+MGLOADIMAGE
+ !delay 1
+
+
+#Already Tested
+MGGETROWS
+!delay 1
+ 
+MGGETCOLS
+!delay 1
+
+MGSETRGB 213 191 43
+!delay 1
+
+MGGETRGB
+!delay 1
+
+MGFILLBACKGROUND 0 0 63 95
+!delay 1
+
+MGCLEARSCREEN
+!delay 1
+
+MGFILLBACKGROUND 0 0 63 95
+!delay 1
+
+MGCLEARAREA 38 22 58 42
+!delay 1
+
+MGSETPIXELRGB 60 90 100 120 140
+!delay 1
+
+MGCLEARSCREEN
+!delay 1
+
+MGSETRGB	255 100 175
+!delay 1
+
+MGSETPIXEL 0 0 
+!delay 1
+
+MGSETPIXELRGB 60 90 100 120 140
+!delay 1
+
+MGDRAWVLINE 0 0 63
+!delay 1
+
+MGDRAWHLINE 0 0 95
+!delay 1
+
+MGDRAWBOX 0 0 63 95
+!delay 1

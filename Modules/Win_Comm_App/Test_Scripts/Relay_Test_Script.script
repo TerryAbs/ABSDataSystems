@@ -1,0 +1,76 @@
+# This is a test Script for testing the Relay board via the CPU_Board_Emulator hardware.
+# Script Language
+
+# The pound character is used for comments
+# The Exclamation character is used to by the script language processor for specialized commands.
+# Example: !Delay 100 (is in seconds)
+# See source code for a more detailed list of commands.
+
+GetDeviceType
+
+
+# Commands with the ~ and commands where we parse, replace the argument and send on to the device.
+# Now is replaced with the current time and date.
+~SetTime Now
+# This commands send on the time and 2, and replaces the now with current time + 90 seconds
+~Timer 2 now+20		
+
+
+!delay 1
+# Kill the event before it the timer expires to verify this function.
+!delay 30
+Kill 2
+
+# Turn on all the relays one at a time.
+Relay 0 1
+!delay 1
+Relay 1 1
+!delay 1
+Relay 2 1
+!delay 1
+Relay 3 1
+!delay 1
+Relay 4 1
+!delay 1
+Relay 5 1
+!delay 1
+Relay 6 1
+!delay 1
+Relay 7 1
+!delay 1
+
+Status 0
+Status 1
+Status 2
+Status 3
+Status 4
+Status 5
+Status 6
+!delay 1
+
+
+# Turn off the relays, in reverse order, one at a time.
+Relay 7 0
+Status 7
+!delay 5
+
+
+Relay 6 0
+!delay 1
+Relay 5 0
+!delay 1
+Relay 4 0
+!delay 1
+Relay 3 0
+!delay 1
+Relay 2 0
+!delay 1
+Relay 1 0
+!delay 1
+Relay 0 0
+!delay 1
+
+# From this point we can test the advanced features like timers.
+#Done!
+
+

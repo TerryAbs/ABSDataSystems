@@ -2,7 +2,7 @@
 * Created: 9/30/2023 12:05:06 PM
 * Author: TERRY SCHEVKER
 *		   ABS Data Systems, Inc.
-*		   terry@absdatasystems.com
+*		   author@example.com
 */
 
 /**

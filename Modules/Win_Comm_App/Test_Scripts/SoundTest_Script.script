@@ -1,0 +1,61 @@
+!LoadSound D:\ABS_MutipleProcessorComputer\Firmware\Win_Comm_App\Test_Scripts\SoundCardTestFile.wav
+
+StartPlayBack
+!delay 1	
+
+StopPlayBack
+!delay 1	
+
+
+
+
+
+
+GetDeviceType
+!delay 1
+
+GetVERSION
+!delay 1
+
+# Now is replaced with the current time and date.
+~SetTime Now
+!delay 1
+
+# the cal value needs to be 3 decimal digitals long
+SETCALVALUE 2.571
+!delay 1
+
+ADCReadChannel 1
+!delay 1
+
+DACWriteChannel 1 1.000
+!delay 1
+
+DACREADCHANNEL 1
+!delay 1
+
+WriteVolume 1 100
+!delay 1
+
+ReadVolume 1
+!delay 1
+
+#!LoadSound D:\ABS_MutipleProcessorComputer\Firmware\Win_Comm_App\Test_Scripts\SoundCardTestFile.wav
+
+#Channel, Address Data
+#Max Buffer size on SRAM is only 64 bytes. (32 Ints)
+WriteSram 1 0 1000 1001 1002 1003 1004 1005 1006 1000 1001 1002 1003 1004 1005 1006 1000 1001 1002 1003 1004 1005 1006 1000 1001 1002 1003 1004 1005 1006 1000 1001 1002 1003 1004 1005 1006 1000 1001 1002 1003 1004 1005 1006 1000 1001 1002 1003 1004
+!delay 1
+
+#Channel, Address Bytes to be returned. The max buffer size is 255 in total. Beware of request size
+ReadSram 1 0 40
+!delay 1	
+
+StartPlayBack
+!delay 1	
+
+StopPlayBack
+!delay 1	
+#done!
+	
+	

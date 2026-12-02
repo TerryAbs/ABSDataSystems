@@ -1,0 +1,48 @@
+#$ TOOL CUPL
+# Berkeley PLA format generated using CUPL(WM) 5.0a
+# Serial#  60008009
+# Created  Wed Jun 24 09:19:47 2026
+#
+#    Name        ATF1502
+#    Partno      00
+#    Revision    01
+#    Date        9/1/2024
+#    Designer    Engineer
+#    Company     ABS Data Systems, Inc
+#    Assembly    None
+#    Location    
+#
+#$ TITLE  ATF1502
+#$ MODULE  ATF1502
+#$ JEDECFILE  ATF1502
+#$ DEVICE  f1502ispplcc44
+#$ PINS  25 A0+:37 A1+:28 A2+:29 A3+:31 A4+:33 A5+:34 A6+:36 A15+:27 A10_A7+:40 A14_A11+:39 BE+:12 Int_Cntrl_CS+:25 PCS_D0+:19 PCS_D1+:18 PCS_D2+:17 PCS_D3+:16 PGM_Mode+:8 PGR_CS+:6 PSC_Cntr_CS+:14 RAM_nCE+:20 RAM_nOE+:21 RBW+:4 RDY+:11 ROM_nCE+:24 ROM_nOE+:26 
+.i 15
+.o 15
+.type f
+.ilb  A0 A1 A2 A3 A4 A5 A6 A15 A10_A7 A14_A11 Int_Cntrl_CS PGM_Mode PGR_CS PSC_Cntr_CS RBW 
+.ob   BE Int_Cntrl_CS PCS_D0 PCS_D1 PCS_D2 PCS_D3 PGR_CS PSC_Cntr_CS RAM_nCE RAM_nOE RDY ROM_nCE ROM_nCE.OE ROM_nOE ROM_nOE.OE 
+.phase 111111111111111
+.p 21
+-----------1--- 100000000010101
+-----------0--- 010000111100000
+-------1------- 010000111100000
+---------1----- 010000110000000
+--------1------ 010000110000000
+------0-------- 010000110000000
+-----0--------- 010000110000000
+----0---------- 010000110000000
+---0----------- 010000100000000
+--0------------ 010000100000000
+-0------------- 010000100000000
+1-------------- 011000000000000
+-1------------- 000100000000000
+--1------------ 000010000000000
+---1----------- 000001000000000
+0-------------- 000000100000000
+----------0---- 000000011100000
+------------0-- 000000011100000
+-------------0- 000000001100000
+--------------0 000000000100010
+-------0------- 000000000001010
+.e

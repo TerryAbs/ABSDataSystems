@@ -1,0 +1,125 @@
+# This is a test Script for testing the Digital Output board via the CPU_Board_Emulator hardware.
+# Script Language
+
+# The pound character is used for comments
+# The Exclamation character is used to by the script language processor for specialized commands.
+# Example: !Delay 100 (is in seconds)
+# See source code for a more detailed list of commands.
+
+
+
+GetDeviceType
+!delay 5
+
+# Now is replaced with the current time and date.
+~SetTime Now
+# This commands send on the time and 2, and replaces the now with current time + 90 seconds
+~Timer 2 now+20	
+!delay 1
+# Kill the event before it the timer expires to verify this function.
+!delay 3
+Kill 2
+SETOUTPUTSTATE	0 0
+SETOUTPUTSTATE	1 0
+SETOUTPUTSTATE	2 0
+SETOUTPUTSTATE	3 0
+SETOUTPUTSTATE	4 0
+SETOUTPUTSTATE	5 0
+SETOUTPUTSTATE	6 0
+SETOUTPUTSTATE	7 0
+!delay 1
+
+# Setup Hardware outputs to TTL
+# TTL = 1 Differential = 0
+SETOUTPUTSOURCE 0 1
+!delay 1
+SETOUTPUTSOURCE 1 1
+!delay 1
+SETOUTPUTSOURCE 2 1
+!delay 1
+SETOUTPUTSOURCE 3 1
+!delay 1
+SETOUTPUTSOURCE 4 1
+!delay 1
+SETOUTPUTSOURCE 5 1
+!delay 1
+SETOUTPUTSOURCE 6 1
+!delay 1
+SETOUTPUTSOURCE 7 1
+!delay 1
+
+# 1 = On, 0 = Off
+SETOUTPUTSTATE	0 1
+!delay 1
+SETOUTPUTSTATE	1 1
+!delay 1
+SETOUTPUTSTATE	2 1
+!delay 1
+SETOUTPUTSTATE	3 1
+!delay 1
+SETOUTPUTSTATE	4 1
+!delay 1
+SETOUTPUTSTATE	5 1
+!delay 1
+SETOUTPUTSTATE	6 1
+!delay 1
+SETOUTPUTSTATE	7 1
+!delay 1
+
+# Set channel 0 to Differential
+SETOUTPUTSOURCE 0 0
+SETOUTPUTSTATE	0 1
+!delay 1
+SETOUTPUTSTATE	0 0
+!delay 1
+SETOUTPUTSTATE	0 1
+!delay 1
+SETOUTPUTSTATE	0 0
+!delay 1
+
+# Set channel 0 to TTL
+SETOUTPUTSOURCE 0 1
+SETOUTPUTSTATE	0 1
+!delay 1
+SETOUTPUTSTATE	0 0
+!delay 1
+SETOUTPUTSTATE	0 1
+!delay 1
+SETOUTPUTSTATE	0 0
+!delay 1
+SETOUTPUTSTATE	0 1
+!delay 1
+SETOUTPUTSTATE	0 0
+!delay 1
+SETOUTPUTSTATE	0 1
+!delay 1
+SETOUTPUTSTATE	0 0
+!delay 1
+SETOUTPUTSTATE	0 1
+!delay 1
+SETOUTPUTSTATE	0 0
+!delay 1
+SETOUTPUTSTATE	0 1
+!delay 1
+SETOUTPUTSTATE	0 0
+!delay 1
+SETOUTPUTSTATE	0 1
+!delay 1
+SETOUTPUTSTATE	0 0
+!delay 1
+SETOUTPUTSTATE	0 1
+!delay 1
+SETOUTPUTSTATE	0 0
+!delay 1
+SETOUTPUTSTATE	0 1
+!delay 1
+SETOUTPUTSTATE	0 0
+!delay 1
+SETOUTPUTSTATE	0 1
+!delay 1
+SETOUTPUTSTATE	0 0
+!delay 1
+
+#Done!
+
+

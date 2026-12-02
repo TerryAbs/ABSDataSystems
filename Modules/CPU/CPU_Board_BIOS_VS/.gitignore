@@ -1,0 +1,12 @@
+build/
+*.obj
+*.bin
+*.S19
+*.s19
+*.sym
+*.map
+*.lst
+*.tmp
+*.TMP
+objects.txt
+symbols.txt

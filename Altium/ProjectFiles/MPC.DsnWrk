@@ -25,7 +25,7 @@ ProjectPath=DAC_IO_Card\DAC_IO.PrjPcb
 [Project12]
 ProjectPath=Digital_Input_Card\Digital_Input_Card_V1_1.PrjPcb
 [Project13]
-ProjectPath=Digital_Output_Card\Digital_Output_Card_V1_1.PrjPcb
+ProjectPath=Digital_Output_Card\Digital_Output_Card_V1_2.PrjPcb
 [Project14]
 ProjectPath=Display_Card\Display_V1_1.PrjPcb
 [Project15]
@@ -44,3 +44,5 @@ ProjectPath=SD_Card\SD_Card.PrjPcb
 ProjectPath=Sound_Card\Sound_Card.PrjPcb
 [Project22]
 ProjectPath=WiFi_Card\WiFi_Card_V1_1.PrjPcb
+[Project23]
+ProjectPath=CPU_Board_V1_3\CPU_Board_V1_3.PrjPcb

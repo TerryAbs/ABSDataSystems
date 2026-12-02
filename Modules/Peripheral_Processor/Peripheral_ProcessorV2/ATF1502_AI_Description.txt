@@ -1,0 +1,103 @@
+Title:
+W65C02 Version 1.2 CPU board CPLD logic
+
+Descrition:
+Using at Atmel ATF1502 and WinCupl software, the cpld will operate in 3 modes.
+Mode 1: the CPU is driving the Address Buss, Data Buss and RWB Lines. The Cpld code will be using the internal logic to map the hardware to the correct components.
+Mode 2: the Programmer will be driving the Address Buss, Data Buss and RWB lines, In this mode the Programmer will be reading and writing to the ROM
+Mode 3: This mode is call the JLink mode. In the Mode the Programming will be able to read and write to ROM, RAM and Peripherials. It will have the ability to drive the CPU clock allowing the processor to controll the Hardware. 
+	Once a cycle is completed, the Programmer will be able to Read the Address Buss Data Buss and the State of the RWB. Line.
+	
+	This is a very complex mode. The software in the Programmer, in Jlink mode, will have all the CPU's instructions coded in it. The program wlll look at the instruction and it will generate the specific number of clock so that the CPU will complete the operation.
+	At the end of the Cycle, the programmer will read the Address Buss and Data Buss to determine the next instruction. 
+	Internally in the Programmer will be a break point adddress table, that the programmer will check against to determine if the current address is to be stopped for the User to Interact with from the Desktop software side,
+	It the address is not in the Break pointer list, then the Programmer will execute the next instruction.
+	
+	Inputs	Pin
+	RWB	= 4
+	PRGM_RAM_ROM = 5
+	PRGM_RAM_ROM_CS = 6
+	PGM_Mode = 8
+	A15 = 27
+	A1 = 28
+	A2 = 29
+	A3 = 31
+	A4 = 33
+	A5 = 34
+	A6 = 36
+	A0 = 37
+	A14_A11	= 39
+	A10_A7	= 40
+	Page_Register = 1
+	Jlink_Mode = 2
+	
+	
+	Outputs	Pin
+	Page_Register_CS = 9
+	BE = 12
+	PSC_Ctrl_CS = 14
+	PSC_D3 = 16
+	PSC_D2 = 17
+	PSC_D1 = 18
+	PSC_D0 = 19
+	RAM_CE = 20
+	RAM_OE = 21
+	ROM_CE = 24
+	ROM_OE = 26
+	PCZ80_CS = 41
+	RDY = 11
+	Int_Ctrl_CS = 25
+	
+	Processor address lines are: 	A15, A14_A11, A10_A7, A6, A5, A4, A3, A2, A1 and A0
+	A14_A11 is the output 4 input Nand gate. A14_A11 will be high unless A11, A12, A13 and A14 are all high
+	A10_A7 is the output 4 input Nand gate. A10_A7 will be high unless A7, A8, A9 and A10 are all high
+	
+	D0, D1, D2 and D3 Are directly connected to A0, A1, A2 and A3  respectively
+	
+	PCZ80_CS unused at this time.
+	
+	Memory map, CPU-visible:
+    RAM  = 0x0000 - 0x7FEF
+    PSC_Ctrl_CS = 0x7FF0
+    Int_Ctrl_CS = 0x7FFE
+    Page_Register =  0x7FFF
+    ROM  = 0x8000 - 0xFFFF
+	
+	Operating modes (CPLD Revision 08, Firmware/CPU/ATF1502_V2):
+
+	PGM_Mode JLink_Mode  Mode               CPU                    RAM/ROM/I-O chip selects
+	   H        H        Normal             runs, owns the bus     decode the CPU address
+	   H        L        Debug pause        RDY low, drives bus    all off
+	   L        L        Programmer idle    high impedance (BE)    all off
+	   L        H        Programmer access  high impedance (BE)    decode the programmer address
+
+	Normal: the programmer is not involved; its address, data and RWB lines
+	are high impedance.
+	Debug: PGM_Mode stays high and the programmer drives the CPU clock (CPU
+	board clock jumper set to the programmer). At each SYNC opcode fetch it
+	uses the debug pause to read A0-A15 through its readback buffer, which is
+	possible because every chip select is off and nothing drives D0-D7.
+	Memory reads/writes (and the NMI register capture) switch to PGM_Mode low
+	for the access and back again without advancing the clock.
+	Programming: PGM_Mode low. The programmer sets the address with JLink_Mode
+	low (nothing selected), then raises JLink_Mode as the access strobe. RWB
+	high = read (OE active), RWB low = write. RAM/ROM strobes are about 1 us;
+	I/O ($7FF0-$7FFF) strobes are 10 us because those devices are polled AVRs.
+	Page_Register (PGREN, pin 1) = L while PGM_Mode = L forces PGR_CS low; the
+	Page Controller then copies A0-A3 into its page lines.
+	(Rev 07 let the I/O selects follow the address with JLink_Mode low; the
+	Interrupt Controller then drove D0-D3 while the programmer loaded the next
+	address, so Rev 08 restored the Rev 06 gating.)
+
+	Revision 09: CPU write cycles are qualified by PHI2. The RAM/ROM write
+	enables are wired directly to RWB, so back-to-back CPU writes kept the
+	write active while the address changed and wrote stale data to transient
+	addresses (logic analyzer: the NMI push to $01FF was overwritten during
+	the $01FE -> $01FD transition). With PGM_Mode high, a write now selects
+	RAM/ROM only while PHI2 is high: WREN = RWB # PHI2 # !PGM_Mode.
+	PHI2 = CPLD pin 41 (formerly the spare PCZ80 pin), fed by a wire from the
+	CPU's PHI2 clock input. Pin 43 remains the CPLD_Clock input from jumper P8.
+	Programmer accesses (PGM_Mode low) are unchanged.
+	
+	
+	

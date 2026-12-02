@@ -1,0 +1,34 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "type": "w65c02",
+      "request": "launch",
+      "name": "Debug BIOS on hardware",
+
+      "port": "COM7",
+      "baudRate": 115200,
+
+      "rom": "${workspaceFolder}/build/CPU_Board_BIOS.S19",
+      "listing": "${workspaceFolder}/build/symbols.dbg",
+      "map": "${workspaceFolder}/build/CPU_Board_BIOS.map",
+      "stopOnEntry": true
+    },
+    {
+      "type": "w65c02",
+      "request": "launch",
+      "name": "Debug BIOS on hardware (attach to running adapter)",
+
+      "debugServer": 4711,
+
+      "port": "COM7",
+      "baudRate": 115200,
+
+      "rom": "${workspaceFolder}/build/CPU_Board_BIOS.S19",
+      "listing": "${workspaceFolder}/build/symbols.dbg",
+      "map": "${workspaceFolder}/build/CPU_Board_BIOS.map",
+
+      "stopOnEntry": true
+    }
+  ]
+}

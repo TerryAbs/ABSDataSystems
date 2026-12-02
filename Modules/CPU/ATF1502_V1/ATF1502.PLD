@@ -1,0 +1,128 @@
+Name     ATF1502 ;
+PartNo   00 ;
+Date     9/1/2024 ;
+Revision 01 ;
+Designer Engineer ;
+Company  ABS Data Systems, Inc ;
+Assembly None ;
+Location  ;
+Device   f1502ispplcc44 ;
+
+/* *************** INPUT PINS *********************/
+PIN 4 = RBW; 		/*4*/ 
+/*PIN 5 = System_Clock;*/ 	/*5*/ 
+PIN 8  = PGM_Mode; 		/*8*/ 
+/* PIN 3  = PCZ80_Extra;*/ 	/*9 */ 
+PIN 27 = A15; 		/*27*/ 
+PIN 28 = A1; 			/*28*/ 
+PIN 29 = A2; 			/*29*/ 
+PIN 31 = A3; 			/*31*/ 
+PIN 33 = A4; 			/*33*/ 
+PIN 34 = A5; 			/*34*/ 
+PIN 36 = A6; 			/*36*/ 
+PIN 37 = A0; 			/*37*/ 
+PIN 39 = A14_A11; 		/*39 When all these address are H, the Input will be low*/ 
+PIN 40 = A10_A7; 		/*40 When all these address are H, the Input will be low*/ 
+
+/* *************** OUTPUT PINS *********************/
+PIN 6 = PGR_CS; 		/*6*/ /* PageRegister_CS*/
+PIN 11  = RDY; 		/*11*/ 
+PIN 12 = BE; 			/*12*/ 
+PIN 14  = PSC_Cntr_CS; 	/*14 PSC_Cntr_CS*/ 
+PIN 16 = PCS_D3;	 	/*16*/ 
+PIN 17 = PCS_D2; 		/*17*/ 
+PIN 18 = PCS_D1; 		/*18*/ 
+PIN 19 = PCS_D0; 		/*19 */ 
+PIN 20 = RAM_nCE; 		/*20 RAM CE#*/ 
+PIN 21 = RAM_nOE; 		/*21 RAM OE#*/ 
+PIN 24 = ROM_nCE; 		/*24 ROM CE#*/ 
+PIN 25 = Int_Cntrl_CS; 	/*25*/ 
+PIN 26 = ROM_nOE; 		/*26 ROM OE#*/ 
+
+/* This is where all the documentation for the glue logic will apprear. This is where the code
+   is so naturally this is where the documentation should be. 
+
+	below are my original notes from the Altera Project:
+
+	RWB : in  STD_LOGIC;					-- When high the Processor is reading from Memory. Low, Writing to Memory
+	SystemClk : in STD_LOGIC;				-- Clock come from System Clock and can be anywhere from 15.56 Mhz to and external clock input from functon Generator
+	PGM_Mode : in  STD_LOGIC;				-- When Low, the Programmer is taking over the Address and Data bus it can program the ROM
+	PCZ80CLK : in STD_LOGIC;				-- ????
+	BE : o STD_LOGIC;					-- When High the Processor wants to control the Address and Data Bus, when Low, the Processor placed the Address and Data Bus in Hi-Z
+
+	-- NOTE:  The ROM Chip selected has 512K x 8 which is massively larger that the Original 32K Rom for which this processor was designed for.
+	-- Essentially providing us with 16 32K Rom's which can be swapped in and out just by setting the Page Registers.
+
+	A0 : in  STD_LOGIC;					-- Monitoring all this address lines allows us to have very little wasted memory to Peripherial device.
+	A1 : in  STD_LOGIC;
+	A2 : in  STD_LOGIC;
+	A3 : in  STD_LOGIC;
+	A4 : in  STD_LOGIC;
+	A5 : in  STD_LOGIC;
+	A6 : in  STD_LOGIC;
+	A14_A11 : in  STD_LOGIC;
+	A10_A7 : in  STD_LOGIC;
+	A15 : in  STD_LOGIC;
+
+	Int_Ctrl_CS	: out STD_LOGIC)			-- This is a signal (LOW) to (IC1) tell (I1C) that the  processor wants to get the device id of the cause IRQB
+	PageRegister_CS: out  STD_LOGIC;			-- When Low, the intent is to talk to the the Page Register and System Reset Processor. (U5)
+	Int_Ctrl_CS	: out STD_LOGIC)			-- This is a signal (LOW) to (IC1) tell (I1C) that the  processor wants to get the device id of the cause IRQB
+
+	PSC_Cntrl_CS : out  STD_LOGIC;			-- When Low, the intent is to talk to the Peripherial Select Controller (IC2)
+	PSC_D3 : out  STD_LOGIC;				-- The follow Pins all us to tell the (IC2) part which on of the 12 Chip select lines to use. (Lower).  Allowing us to select one of the 12 Peripherial slots + the Z80 Interface.
+	PSC_D2 : out  STD_LOGIC;
+	PSC_D1 : out  STD_LOGIC;
+	PSC_D0 : out  STD_LOGIC;
+
+	RAM_nCE : out  STD_LOGIC;				-- This allows us to control the ROM and RAM Modes
+	RAM_nOE : out  STD_LOGIC;
+	ROM_nCE : out  STD_LOGIC;
+	ROM_nOE : out  STD_LOGIC;
+
+	-- This pin is used to control the processor. I think its original intent was to stop the process while wait for slow device. LOW, the process is halted.
+	-- Not sure how this will be used. 
+	RDY	: out  STD_LOGIC;
+
+	See Excell Spreadsheet Address Decoding.xlsx for break down.
+
+
+	Logic:  examples of simple gates expressed in CUPL
+
+inva = !a;              -- inverters
+invb = !b;
+and  = a & b;           -- and gate
+nand = !(a & b);        -- nand gate
+or   = a # b;           -- or gate
+nor  = !(a # b);        -- nor gate
+xor  = a $ b;           -- exclusive or gate 
+xnor = !(a $ b);        -- exclusive nor gate
+
+*/
+
+/* CPU Control Lines */
+BE = PGM_Mode;
+RDY = 	PGM_Mode;		/* In case we need to delay ready. Then we'll need to place logic here. SystemClk is available to time */
+
+/* PCS data Lines */
+PCS_D3 = A3; 
+PCS_D2 = A2; 
+PCS_D1 = A1; 
+PCS_D0 = A0;
+
+
+ROM_nCE = !(A15);
+ROM_nCE.OE = PGM_Mode;
+
+ROM_nOE = !(A15 & RBW);
+ROM_nOE.OE = PGM_Mode;
+
+Int_Cntrl_CS = !(PGM_Mode & !A15 & !A14_A11 & !A10_A7 & A6 & A5 & A4 & A3 & A2 & A1 & !A0);
+PGR_CS = !(PGM_Mode & !A15 & !A14_A11 & !A10_A7 & A6 & A5 & A4 & A3 & A2 & A1 & A0);
+
+PSC_Cntr_CS = !(PGM_Mode & !A15 & !A14_A11 & !A10_A7 &A6 & A5 & A4 & Int_Cntrl_CS & PGR_CS);
+
+RAM_nCE = !(PGM_Mode & !A15 & Int_Cntrl_CS & PGR_CS & PSC_Cntr_CS);
+RAM_nOE = !(PGM_Mode & !A15 & Int_Cntrl_CS & PGR_CS & PSC_Cntr_CS & RBW);
+
+
+

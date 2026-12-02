@@ -1,0 +1,44 @@
+{
+    "version": "2.0.0",
+    "tasks": [
+        {
+            "label": "CMake: Configure",
+            "type": "shell",
+            "command": "cmake",
+            "args": ["-S", ".", "-B", "build", "-G", "Ninja"],
+            "problemMatcher": []
+        },
+        {
+            "label": "CMake: Build BIOS",
+            "type": "shell",
+            "command": "cmake",
+            "args": ["--build", "build"],
+            "dependsOn": "CMake: Configure",
+            "group": {"kind": "build", "isDefault": true},
+            "problemMatcher": []
+        },
+        {
+            "label": "CMake: Create Reports",
+            "type": "shell",
+            "command": "cmake",
+            "args": ["--build", "build", "--target", "reports"],
+            "dependsOn": "CMake: Configure",
+            "problemMatcher": []
+        },
+        {
+            "label": "CMake: Run WDC Debugger",
+            "type": "shell",
+            "command": "cmake",
+            "args": ["--build", "build", "--target", "debug"],
+            "dependsOn": "CMake: Configure",
+            "problemMatcher": []
+        },
+        {
+            "label": "CMake: Clean",
+            "type": "shell",
+            "command": "cmake",
+            "args": ["--build", "build", "--target", "clean"],
+            "problemMatcher": []
+        }
+    ]
+}

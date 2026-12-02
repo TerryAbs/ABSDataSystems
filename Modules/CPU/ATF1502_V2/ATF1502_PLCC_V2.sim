@@ -1,0 +1,147 @@
+%SIGNAL
+PIN  37 =  A0 
+PIN  28 =  A1 
+PIN  29 =  A2 
+PIN  31 =  A3 
+PIN  33 =  A4 
+PIN  34 =  A5 
+PIN  36 =  A6 
+PIN  27 =  A15 
+PIN  40 =  A10_7 
+PIN  39 =  A14_11 
+PIN  12 =  BE 
+PIN  25 =  INTCS 
+PIN   2 =  JLNK 
+PIN  19 =  PD0 
+PIN  18 =  PD1 
+PIN  17 =  PD2 
+PIN  16 =  PD3 
+PIN   8 =  PGM 
+PIN   9 =  PGRCS 
+PIN   1 =  PGREN 
+PIN  41 =  PHI2 
+PIN  14 =  PSCCS 
+PIN  20 =  RAMCE 
+PIN  21 =  RAMOE 
+PIN  11 =  RDY 
+PIN  24 =  ROMCE 
+PIN  26 =  ROMOE 
+PIN   4 =  RWB 
+%END
+
+%FIELD
+%END
+
+%EQUATION
+BE =>
+    PGM
+
+INTCS =>
+    !JLNK
+  # A15
+  # A14_11
+  # A10_7
+  # !A6
+  # !A5
+  # !A4
+  # !A3
+  # !A2
+  # !A1
+  # A0
+
+IOEN =>
+    JLNK
+
+IOPG =>
+    A4 & A5 & A6 & !A15 & !A10_7 & !A14_11
+
+MEMEN =>
+    JLNK
+
+PD0 =>
+    A0
+
+PD1 =>
+    A1
+
+PD2 =>
+    A2
+
+PD3 =>
+    A3
+
+PGRCS =>
+    !JLNK & PGM
+  # !A3 & PGM
+  # !A2 & PGM
+  # !A1 & PGM
+  # !A0 & PGM
+  # A15 & PGM
+  # A14_11 & PGM
+  # A10_7 & PGM
+  # !A6 & PGM
+  # !A5 & PGM
+  # !A4 & PGM
+  # !JLNK & PGREN
+  # !A3 & PGREN
+  # !A2 & PGREN
+  # !A1 & PGREN
+  # !A0 & PGREN
+  # A15 & PGREN
+  # A14_11 & PGREN
+  # A10_7 & PGREN
+  # !A6 & PGREN
+  # !A5 & PGREN
+  # !A4 & PGREN
+
+PSCCS =>
+    !JLNK
+  # A15
+  # A14_11
+  # A10_7
+  # !A6
+  # !A5
+  # !A4
+  # A1 & A2 & A3
+
+RAMCE =>
+    !JLNK
+  # A15
+  # A4 & A5 & A6 & !A15 & !A10_7 & !A14_11
+  # PGM & !PHI2 & !RWB
+
+RAMD =>
+    !A15 & A14_11
+  # !A15 & A10_7
+  # !A6 & !A15
+  # !A5 & !A15
+  # !A4 & !A15
+
+RAMOE =>
+    !JLNK
+  # !RWB
+  # A15
+  # A4 & A5 & A6 & !A15 & !A10_7 & !A14_11
+
+RDY =>
+    JLNK
+
+ROMCE =>
+    !JLNK
+  # !A15
+  # PGM & !PHI2 & !RWB
+
+ROMD =>
+    A15
+
+ROMOE =>
+    !JLNK
+  # !RWB
+  # !A15
+
+WREN =>
+    RWB
+  # PHI2
+  # !PGM
+
+%END

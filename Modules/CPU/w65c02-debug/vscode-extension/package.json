@@ -1,0 +1,110 @@
+{
+  "name": "w65c02-debug",
+  "displayName": "W65C02 Hardware Debugger",
+  "description": "Debug a real W65C02 over your in-circuit programmer board via VS Code's Debug Adapter Protocol",
+  "version": "0.0.2",
+  "publisher": "abs-data-systems",
+  "repository": { "type": "git", "url": "https://example.com/not-published" },
+  "engines": { "vscode": "^1.85.0" },
+  "categories": ["Debuggers"],
+  "activationEvents": ["onDebugResolve:w65c02"],
+  "main": "./out/extension.js",
+  "contributes": {
+    "breakpoints": [
+      { "language": "c" },
+      { "language": "asm" },
+      { "language": "s" }
+    ],
+    "debuggers": [
+      {
+        "type": "w65c02",
+        "label": "W65C02 Hardware Debugger",
+
+        "languages": ["c", "asm", "s"],
+        "configurationAttributes": {
+          "launch": {
+            "required": ["port", "listing"],
+            "properties": {
+              "port": {
+                "type": "string",
+                "description": "Serial COM port the programmer board enumerates as (e.g. COM5 or /dev/ttyUSB0)"
+              },
+              "baudRate": {
+                "type": "number",
+                "description": "Serial baud rate",
+                "default": 115200
+              },
+              "rom": {
+                "type": "string",
+                "description": "Path to the Motorola S19 file (.S19, NOT the raw .bin) to flash before running — S19's per-record addressing correctly handles the code block and the far-away vector table in one pass (optional — omit to debug what's already programmed)"
+              },
+              "listing": {
+                "type": "string",
+                "description": "Path to the WDC linker's symbols.dbg file used to map source lines to addresses"
+              },
+              "map": {
+                "type": "string",
+                "description": "Path to the WDC linker's .map file — supplies function/variable names for stack frames and a Globals view (optional)"
+              },
+              "testReadAddress": {
+                "type": "string",
+                "description": "Hex address for a one-time non-destructive READBUFFER smoke test at launch (default: 8000)"
+              },
+              "adapterPath": {
+                "type": "string",
+                "description": "Path to a W65C02DebugAdapter.exe to run instead of the one bundled with the extension (optional — for developing the adapter itself)"
+              },
+              "stopOnEntry": {
+                "type": "boolean",
+                "description": "Halt the CPU immediately after reset instead of free-running",
+                "default": true
+              }
+            }
+          }
+        },
+        "initialConfigurations": [
+          {
+            "type": "w65c02",
+            "request": "launch",
+            "name": "Debug on hardware",
+            "port": "COM5",
+            "baudRate": 115200,
+            "rom": "${workspaceFolder}/build/rom.S19",
+            "listing": "${workspaceFolder}/build/symbols.dbg",
+            "map": "${workspaceFolder}/build/rom.map",
+            "stopOnEntry": true
+          }
+        ],
+        "configurationSnippets": [
+          {
+            "label": "W65C02: Debug on hardware",
+            "description": "Launch a debug session against the physical CPU board",
+            "body": {
+              "type": "w65c02",
+              "request": "launch",
+              "name": "Debug on hardware",
+              "port": "COM5",
+              "baudRate": 115200,
+              "rom": "^\"\\${workspaceFolder}/build/rom.S19\"",
+              "listing": "^\"\\${workspaceFolder}/build/symbols.dbg\"",
+              "map": "^\"\\${workspaceFolder}/build/rom.map\"",
+              "stopOnEntry": true
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "scripts": {
+    "bundle-adapter": "dotnet publish ../debug-adapter/W65C02DebugAdapter.csproj -c Release -r win-x64 --self-contained false -o adapter",
+    "vscode:prepublish": "npm run bundle-adapter && npm run compile",
+    "package": "npx @vscode/vsce package --skip-license --allow-missing-repository",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./"
+  },
+  "devDependencies": {
+    "@types/vscode": "^1.85.0",
+    "@types/node": "^20.0.0",
+    "typescript": "^5.4.0"
+  }
+}

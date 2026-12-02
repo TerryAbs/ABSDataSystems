@@ -1,0 +1,19 @@
+# This is a test Script for testing the FTDI USB/Serial board via the CPU_Board_Emulator hardware.
+# Script Language
+
+# The pound character is used for comments
+# The Exclamation character is used to by the script language processor for specialized commands.
+# Example: !Delay 100 (is in seconds)
+# See source code for a more detailed list of commands.
+
+
+GetDeviceType
+!delay 5
+GETVERSION
+!delay 1
+STATUS
+!delay 1
+BUFFERSIZE
+!delay 1
+WRITE This is a test
+!delay 5

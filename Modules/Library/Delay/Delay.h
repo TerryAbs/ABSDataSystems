@@ -4,7 +4,7 @@
  * Created: 08/28/2023 5:58:46 AM
  * Author: TERRY SCHEVKER
  *		   ABS Data Systems, Inc.
- *		   terry@absdatasystems.com
+ *		   author@example.com
  */
 #pragma once
 

@@ -1,0 +1,205 @@
+Name     ATF1502;
+PartNo   00;
+Date     07/14/2026;
+Revision 01;
+Designer Engineer;
+Company  ABS Data Systems, Inc;
+Assembly None;
+Location ;
+Device   f1502ispplcc44;
+
+/*Memory map, CPU-visible:*/
+/*0x0000 - 0x7FEF : RAM*/
+/*0x7FF0 - 0x7FFD : Peripheral Select Controller*/
+/*0x7FFE          : Interrupt Controller*/
+/*0x7FFF          : Page Register*/
+/*0x8000 - 0xFFFF : ROM*/
+ORDER: A15, A14_11, A10_7, A6, A5, A4, A3, A2, A1, A0, RWB, PGM, JLNK, PGREN, PHI2, ROMCE, ROMOE, RAMCE, RAMOE, RDY, PGRCS, INTCS, PSCCS, BE, PD3, PD2, PD1, PD0; 
+
+
+VECTORS:
+/* A15 = 0 A14_11 = 1 A10_7 = 1 A6 = 0 A5 = 0 A4 = 0 A3 = 0 A2 = 0 A1 = 0 A0 = 0 RWB = 0 PGM = 1 JLNK = 1 ROMCE = H ROMOE = H RAMCE = L RAMOE = H RDY = H PGRCS = H INTCS = H PSCCS = H BE = H PD3 = L PD2 = L PD1 = L PD0 = L  */
+0 1 1 0 0 0 0 0 0 0 0 1 1 1 1    H H L H H H H H H L L L L 
+/* A15 = 1 A14_11 = 1 A10_7 = 1 A6 = 0 A5 = 0 A4 = 0 A3 = 0 A2 = 0 A1 = 0 A0 = 0 RWB = 0 PGM = 1 JLNK = 1 ROMCE = L ROMOE = H RAMCE = H RAMOE = H RDY = H PGRCS = H INTCS = H PSCCS = H BE = H PD3 = L PD2 = L PD1 = L PD0 = L  */
+1 1 1 0 0 0 0 0 0 0 0 1 1 1 1    L H H H H H H H H L L L L 
+/* A15 = 0 A14_11 = 1 A10_7 = 1 A6 = 0 A5 = 0 A4 = 0 A3 = 0 A2 = 0 A1 = 0 A0 = 0 RWB = 1 PGM = 1 JLNK = 1 ROMCE = H ROMOE = H RAMCE = L RAMOE = L RDY = H PGRCS = H INTCS = H PSCCS = H BE = H PD3 = L PD2 = L PD1 = L PD0 = L  */
+0 1 1 0 0 0 0 0 0 0 1 1 1 1 1    H H L L H H H H H L L L L 
+/* A15 = 1 A14_11 = 1 A10_7 = 1 A6 = 0 A5 = 0 A4 = 0 A3 = 0 A2 = 0 A1 = 0 A0 = 0 RWB = 1 PGM = 1 JLNK = 1 ROMCE = L ROMOE = L RAMCE = H RAMOE = H RDY = H PGRCS = H INTCS = H PSCCS = H BE = H PD3 = L PD2 = L PD1 = L PD0 = L  */
+1 1 1 0 0 0 0 0 0 0 1 1 1 1 1    L L H H H H H H H L L L L 
+/* A15 = 0 A14_11 = 0 A10_7 = 0 A6 = 1 A5 = 1 A4 = 1 A3 = 0 A2 = 0 A1 = 0 A0 = 0 RWB = 0 PGM = 1 JLNK = 1 ROMCE = H ROMOE = H RAMCE = H RAMOE = H RDY = H PGRCS = H INTCS = H PSCCS = L BE = H PD3 = L PD2 = L PD1 = L PD0 = L  */
+0 0 0 1 1 1 0 0 0 0 0 1 1 1 1    H H H H H H H L H L L L L 
+/* A15 = 0 A14_11 = 0 A10_7 = 0 A6 = 1 A5 = 1 A4 = 1 A3 = 0 A2 = 0 A1 = 0 A0 = 1 RWB = 0 PGM = 1 JLNK = 1 ROMCE = H ROMOE = H RAMCE = H RAMOE = H RDY = H PGRCS = H INTCS = H PSCCS = L BE = H PD3 = L PD2 = L PD1 = L PD0 = H  */
+0 0 0 1 1 1 0 0 0 1 0 1 1 1 1    H H H H H H H L H L L L H 
+/* A15 = 0 A14_11 = 0 A10_7 = 0 A6 = 1 A5 = 1 A4 = 1 A3 = 0 A2 = 0 A1 = 1 A0 = 0 RWB = 0 PGM = 1 JLNK = 1 ROMCE = H ROMOE = H RAMCE = H RAMOE = H RDY = H PGRCS = H INTCS = H PSCCS = L BE = H PD3 = L PD2 = L PD1 = H PD0 = L  */
+0 0 0 1 1 1 0 0 1 0 0 1 1 1 1    H H H H H H H L H L L H L 
+/* A15 = 0 A14_11 = 0 A10_7 = 0 A6 = 1 A5 = 1 A4 = 1 A3 = 0 A2 = 0 A1 = 1 A0 = 1 RWB = 0 PGM = 1 JLNK = 1 ROMCE = H ROMOE = H RAMCE = H RAMOE = H RDY = H PGRCS = H INTCS = H PSCCS = L BE = H PD3 = L PD2 = L PD1 = H PD0 = H  */
+0 0 0 1 1 1 0 0 1 1 0 1 1 1 1    H H H H H H H L H L L H H 
+/* A15 = 0 A14_11 = 0 A10_7 = 0 A6 = 1 A5 = 1 A4 = 1 A3 = 0 A2 = 1 A1 = 0 A0 = 0 RWB = 0 PGM = 1 JLNK = 1 ROMCE = H ROMOE = H RAMCE = H RAMOE = H RDY = H PGRCS = H INTCS = H PSCCS = L BE = H PD3 = L PD2 = H PD1 = L PD0 = L  */
+0 0 0 1 1 1 0 1 0 0 0 1 1 1 1    H H H H H H H L H L H L L 
+/* A15 = 0 A14_11 = 0 A10_7 = 0 A6 = 1 A5 = 1 A4 = 1 A3 = 0 A2 = 1 A1 = 0 A0 = 1 RWB = 0 PGM = 1 JLNK = 1 ROMCE = H ROMOE = H RAMCE = H RAMOE = H RDY = H PGRCS = H INTCS = H PSCCS = L BE = H PD3 = L PD2 = H PD1 = L PD0 = H  */
+0 0 0 1 1 1 0 1 0 1 0 1 1 1 1    H H H H H H H L H L H L H 
+/* A15 = 0 A14_11 = 0 A10_7 = 0 A6 = 1 A5 = 1 A4 = 1 A3 = 0 A2 = 1 A1 = 1 A0 = 0 RWB = 0 PGM = 1 JLNK = 1 ROMCE = H ROMOE = H RAMCE = H RAMOE = H RDY = H PGRCS = H INTCS = H PSCCS = L BE = H PD3 = L PD2 = H PD1 = H PD0 = L  */
+0 0 0 1 1 1 0 1 1 0 0 1 1 1 1    H H H H H H H L H L H H L 
+/* A15 = 0 A14_11 = 0 A10_7 = 0 A6 = 1 A5 = 1 A4 = 1 A3 = 0 A2 = 1 A1 = 1 A0 = 1 RWB = 0 PGM = 1 JLNK = 1 ROMCE = H ROMOE = H RAMCE = H RAMOE = H RDY = H PGRCS = H INTCS = H PSCCS = L BE = H PD3 = L PD2 = H PD1 = H PD0 = H  */
+0 0 0 1 1 1 0 1 1 1 0 1 1 1 1    H H H H H H H L H L H H H 
+/* A15 = 0 A14_11 = 0 A10_7 = 0 A6 = 1 A5 = 1 A4 = 1 A3 = 1 A2 = 0 A1 = 0 A0 = 0 RWB = 0 PGM = 1 JLNK = 1 ROMCE = H ROMOE = H RAMCE = H RAMOE = H RDY = H PGRCS = H INTCS = H PSCCS = L BE = H PD3 = H PD2 = L PD1 = L PD0 = L  */
+0 0 0 1 1 1 1 0 0 0 0 1 1 1 1    H H H H H H H L H H L L L 
+/* A15 = 0 A14_11 = 0 A10_7 = 0 A6 = 1 A5 = 1 A4 = 1 A3 = 1 A2 = 0 A1 = 0 A0 = 1 RWB = 0 PGM = 1 JLNK = 1 ROMCE = H ROMOE = H RAMCE = H RAMOE = H RDY = H PGRCS = H INTCS = H PSCCS = L BE = H PD3 = H PD2 = L PD1 = L PD0 = H  */
+0 0 0 1 1 1 1 0 0 1 0 1 1 1 1    H H H H H H H L H H L L H 
+/* A15 = 0 A14_11 = 0 A10_7 = 0 A6 = 1 A5 = 1 A4 = 1 A3 = 1 A2 = 0 A1 = 1 A0 = 0 RWB = 0 PGM = 1 JLNK = 1 ROMCE = H ROMOE = H RAMCE = H RAMOE = H RDY = H PGRCS = H INTCS = H PSCCS = L BE = H PD3 = H PD2 = L PD1 = H PD0 = L  */
+0 0 0 1 1 1 1 0 1 0 0 1 1 1 1    H H H H H H H L H H L H L 
+/* A15 = 0 A14_11 = 0 A10_7 = 0 A6 = 1 A5 = 1 A4 = 1 A3 = 1 A2 = 0 A1 = 1 A0 = 1 RWB = 0 PGM = 1 JLNK = 1 ROMCE = H ROMOE = H RAMCE = H RAMOE = H RDY = H PGRCS = H INTCS = H PSCCS = L BE = H PD3 = H PD2 = L PD1 = H PD0 = H  */
+0 0 0 1 1 1 1 0 1 1 0 1 1 1 1    H H H H H H H L H H L H H 
+/* A15 = 0 A14_11 = 0 A10_7 = 0 A6 = 1 A5 = 1 A4 = 1 A3 = 1 A2 = 1 A1 = 0 A0 = 0 RWB = 0 PGM = 1 JLNK = 1 ROMCE = H ROMOE = H RAMCE = H RAMOE = H RDY = H PGRCS = H INTCS = H PSCCS = L BE = H PD3 = H PD2 = H PD1 = L PD0 = L  */
+0 0 0 1 1 1 1 1 0 0 0 1 1 1 1    H H H H H H H L H H H L L 
+/* A15 = 0 A14_11 = 0 A10_7 = 0 A6 = 1 A5 = 1 A4 = 1 A3 = 1 A2 = 1 A1 = 0 A0 = 1 RWB = 0 PGM = 1 JLNK = 1 ROMCE = H ROMOE = H RAMCE = H RAMOE = H RDY = H PGRCS = H INTCS = H PSCCS = L BE = H PD3 = H PD2 = H PD1 = L PD0 = H  */
+0 0 0 1 1 1 1 1 0 1 0 1 1 1 1    H H H H H H H L H H H L H 
+/* A15 = 0 A14_11 = 0 A10_7 = 0 A6 = 1 A5 = 1 A4 = 1 A3 = 1 A2 = 1 A1 = 1 A0 = 0 RWB = 0 PGM = 1 JLNK = 1 ROMCE = H ROMOE = H RAMCE = H RAMOE = H RDY = H PGRCS = H INTCS = L PSCCS = H BE = H PD3 = H PD2 = H PD1 = H PD0 = L  */
+0 0 0 1 1 1 1 1 1 0 0 1 1 1 1    H H H H H H L H H H H H L 
+/* A15 = 0 A14_11 = 0 A10_7 = 0 A6 = 1 A5 = 1 A4 = 1 A3 = 1 A2 = 1 A1 = 1 A0 = 1 RWB = 0 PGM = 1 JLNK = 1 ROMCE = H ROMOE = H RAMCE = H RAMOE = H RDY = H PGRCS = L INTCS = H PSCCS = H BE = H PD3 = H PD2 = H PD1 = H PD0 = H  */
+0 0 0 1 1 1 1 1 1 1 0 1 1 1 1    H H H H H L H H H H H H H 
+/* A15 = 0 A14_11 = 0 A10_7 = 0 A6 = 1 A5 = 1 A4 = 1 A3 = 0 A2 = 0 A1 = 0 A0 = 0 RWB = 1 PGM = 1 JLNK = 1 ROMCE = H ROMOE = H RAMCE = H RAMOE = H RDY = H PGRCS = H INTCS = H PSCCS = L BE = H PD3 = L PD2 = L PD1 = L PD0 = L  */
+0 0 0 1 1 1 0 0 0 0 1 1 1 1 1    H H H H H H H L H L L L L 
+/* A15 = 0 A14_11 = 0 A10_7 = 0 A6 = 1 A5 = 1 A4 = 1 A3 = 0 A2 = 0 A1 = 0 A0 = 1 RWB = 1 PGM = 1 JLNK = 1 ROMCE = H ROMOE = H RAMCE = H RAMOE = H RDY = H PGRCS = H INTCS = H PSCCS = L BE = H PD3 = L PD2 = L PD1 = L PD0 = H  */
+0 0 0 1 1 1 0 0 0 1 1 1 1 1 1    H H H H H H H L H L L L H 
+/* A15 = 0 A14_11 = 0 A10_7 = 0 A6 = 1 A5 = 1 A4 = 1 A3 = 0 A2 = 0 A1 = 1 A0 = 0 RWB = 1 PGM = 1 JLNK = 1 ROMCE = H ROMOE = H RAMCE = H RAMOE = H RDY = H PGRCS = H INTCS = H PSCCS = L BE = H PD3 = L PD2 = L PD1 = H PD0 = L  */
+0 0 0 1 1 1 0 0 1 0 1 1 1 1 1    H H H H H H H L H L L H L 
+/* A15 = 0 A14_11 = 0 A10_7 = 0 A6 = 1 A5 = 1 A4 = 1 A3 = 0 A2 = 0 A1 = 1 A0 = 1 RWB = 1 PGM = 1 JLNK = 1 ROMCE = H ROMOE = H RAMCE = H RAMOE = H RDY = H PGRCS = H INTCS = H PSCCS = L BE = H PD3 = L PD2 = L PD1 = H PD0 = H  */
+0 0 0 1 1 1 0 0 1 1 1 1 1 1 1    H H H H H H H L H L L H H 
+/* A15 = 0 A14_11 = 0 A10_7 = 0 A6 = 1 A5 = 1 A4 = 1 A3 = 0 A2 = 1 A1 = 0 A0 = 0 RWB = 1 PGM = 1 JLNK = 1 ROMCE = H ROMOE = H RAMCE = H RAMOE = H RDY = H PGRCS = H INTCS = H PSCCS = L BE = H PD3 = L PD2 = H PD1 = L PD0 = L  */
+0 0 0 1 1 1 0 1 0 0 1 1 1 1 1    H H H H H H H L H L H L L 
+/* A15 = 0 A14_11 = 0 A10_7 = 0 A6 = 1 A5 = 1 A4 = 1 A3 = 0 A2 = 1 A1 = 0 A0 = 1 RWB = 1 PGM = 1 JLNK = 1 ROMCE = H ROMOE = H RAMCE = H RAMOE = H RDY = H PGRCS = H INTCS = H PSCCS = L BE = H PD3 = L PD2 = H PD1 = L PD0 = H  */
+0 0 0 1 1 1 0 1 0 1 1 1 1 1 1    H H H H H H H L H L H L H 
+/* A15 = 0 A14_11 = 0 A10_7 = 0 A6 = 1 A5 = 1 A4 = 1 A3 = 0 A2 = 1 A1 = 1 A0 = 0 RWB = 1 PGM = 1 JLNK = 1 ROMCE = H ROMOE = H RAMCE = H RAMOE = H RDY = H PGRCS = H INTCS = H PSCCS = L BE = H PD3 = L PD2 = H PD1 = H PD0 = L  */
+0 0 0 1 1 1 0 1 1 0 1 1 1 1 1    H H H H H H H L H L H H L 
+/* A15 = 0 A14_11 = 0 A10_7 = 0 A6 = 1 A5 = 1 A4 = 1 A3 = 0 A2 = 1 A1 = 1 A0 = 1 RWB = 1 PGM = 1 JLNK = 1 ROMCE = H ROMOE = H RAMCE = H RAMOE = H RDY = H PGRCS = H INTCS = H PSCCS = L BE = H PD3 = L PD2 = H PD1 = H PD0 = H  */
+0 0 0 1 1 1 0 1 1 1 1 1 1 1 1    H H H H H H H L H L H H H 
+/* A15 = 0 A14_11 = 0 A10_7 = 0 A6 = 1 A5 = 1 A4 = 1 A3 = 1 A2 = 0 A1 = 0 A0 = 0 RWB = 1 PGM = 1 JLNK = 1 ROMCE = H ROMOE = H RAMCE = H RAMOE = H RDY = H PGRCS = H INTCS = H PSCCS = L BE = H PD3 = H PD2 = L PD1 = L PD0 = L  */
+0 0 0 1 1 1 1 0 0 0 1 1 1 1 1    H H H H H H H L H H L L L 
+/* A15 = 0 A14_11 = 0 A10_7 = 0 A6 = 1 A5 = 1 A4 = 1 A3 = 1 A2 = 0 A1 = 0 A0 = 1 RWB = 1 PGM = 1 JLNK = 1 ROMCE = H ROMOE = H RAMCE = H RAMOE = H RDY = H PGRCS = H INTCS = H PSCCS = L BE = H PD3 = H PD2 = L PD1 = L PD0 = H  */
+0 0 0 1 1 1 1 0 0 1 1 1 1 1 1    H H H H H H H L H H L L H 
+/* A15 = 0 A14_11 = 0 A10_7 = 0 A6 = 1 A5 = 1 A4 = 1 A3 = 1 A2 = 0 A1 = 1 A0 = 0 RWB = 1 PGM = 1 JLNK = 1 ROMCE = H ROMOE = H RAMCE = H RAMOE = H RDY = H PGRCS = H INTCS = H PSCCS = L BE = H PD3 = H PD2 = L PD1 = H PD0 = L  */
+0 0 0 1 1 1 1 0 1 0 1 1 1 1 1    H H H H H H H L H H L H L 
+/* A15 = 0 A14_11 = 0 A10_7 = 0 A6 = 1 A5 = 1 A4 = 1 A3 = 1 A2 = 0 A1 = 1 A0 = 1 RWB = 1 PGM = 1 JLNK = 1 ROMCE = H ROMOE = H RAMCE = H RAMOE = H RDY = H PGRCS = H INTCS = H PSCCS = L BE = H PD3 = H PD2 = L PD1 = H PD0 = H  */
+0 0 0 1 1 1 1 0 1 1 1 1 1 1 1    H H H H H H H L H H L H H 
+/* A15 = 0 A14_11 = 0 A10_7 = 0 A6 = 1 A5 = 1 A4 = 1 A3 = 1 A2 = 1 A1 = 0 A0 = 0 RWB = 1 PGM = 1 JLNK = 1 ROMCE = H ROMOE = H RAMCE = H RAMOE = H RDY = H PGRCS = H INTCS = H PSCCS = L BE = H PD3 = H PD2 = H PD1 = L PD0 = L  */
+0 0 0 1 1 1 1 1 0 0 1 1 1 1 1    H H H H H H H L H H H L L 
+/* A15 = 0 A14_11 = 0 A10_7 = 0 A6 = 1 A5 = 1 A4 = 1 A3 = 1 A2 = 1 A1 = 0 A0 = 1 RWB = 1 PGM = 1 JLNK = 1 ROMCE = H ROMOE = H RAMCE = H RAMOE = H RDY = H PGRCS = H INTCS = H PSCCS = L BE = H PD3 = H PD2 = H PD1 = L PD0 = H  */
+0 0 0 1 1 1 1 1 0 1 1 1 1 1 1    H H H H H H H L H H H L H 
+/* A15 = 0 A14_11 = 0 A10_7 = 0 A6 = 1 A5 = 1 A4 = 1 A3 = 1 A2 = 1 A1 = 1 A0 = 0 RWB = 1 PGM = 1 JLNK = 1 ROMCE = H ROMOE = H RAMCE = H RAMOE = H RDY = H PGRCS = H INTCS = L PSCCS = H BE = H PD3 = H PD2 = H PD1 = H PD0 = L  */
+0 0 0 1 1 1 1 1 1 0 1 1 1 1 1    H H H H H H L H H H H H L 
+/* A15 = 0 A14_11 = 0 A10_7 = 0 A6 = 1 A5 = 1 A4 = 1 A3 = 1 A2 = 1 A1 = 1 A0 = 1 RWB = 1 PGM = 1 JLNK = 1 ROMCE = H ROMOE = H RAMCE = H RAMOE = H RDY = H PGRCS = L INTCS = H PSCCS = H BE = H PD3 = H PD2 = H PD1 = H PD0 = H  */
+0 0 0 1 1 1 1 1 1 1 1 1 1 1 1    H H H H H L H H H H H H H 
+/* A15 = 0 A14_11 = 1 A10_7 = 1 A6 = 0 A5 = 0 A4 = 0 A3 = 0 A2 = 0 A1 = 0 A0 = 0 RWB = 0 PGM = 0 JLNK = 1 ROMCE = H ROMOE = H RAMCE = L RAMOE = H RDY = H PGRCS = H INTCS = H PSCCS = H BE = L PD3 = L PD2 = L PD1 = L PD0 = L  */
+0 1 1 0 0 0 0 0 0 0 0 0 1 1 1    H H L H H H H H L L L L L 
+/* A15 = 1 A14_11 = 1 A10_7 = 1 A6 = 0 A5 = 0 A4 = 0 A3 = 0 A2 = 0 A1 = 0 A0 = 0 RWB = 0 PGM = 0 JLNK = 1 ROMCE = L ROMOE = H RAMCE = H RAMOE = H RDY = H PGRCS = H INTCS = H PSCCS = H BE = L PD3 = L PD2 = L PD1 = L PD0 = L  */
+1 1 1 0 0 0 0 0 0 0 0 0 1 1 1    L H H H H H H H L L L L L 
+/* A15 = 0 A14_11 = 1 A10_7 = 1 A6 = 0 A5 = 0 A4 = 0 A3 = 0 A2 = 0 A1 = 0 A0 = 0 RWB = 1 PGM = 0 JLNK = 1 ROMCE = H ROMOE = H RAMCE = L RAMOE = L RDY = H PGRCS = H INTCS = H PSCCS = H BE = L PD3 = L PD2 = L PD1 = L PD0 = L  */
+0 1 1 0 0 0 0 0 0 0 1 0 1 1 1    H H L L H H H H L L L L L 
+/* A15 = 1 A14_11 = 1 A10_7 = 1 A6 = 0 A5 = 0 A4 = 0 A3 = 0 A2 = 0 A1 = 0 A0 = 0 RWB = 1 PGM = 0 JLNK = 1 ROMCE = L ROMOE = L RAMCE = H RAMOE = H RDY = H PGRCS = H INTCS = H PSCCS = H BE = L PD3 = L PD2 = L PD1 = L PD0 = L  */
+1 1 1 0 0 0 0 0 0 0 1 0 1 1 1    L L H H H H H H L L L L L 
+/* A15 = 0 A14_11 = 0 A10_7 = 0 A6 = 1 A5 = 1 A4 = 1 A3 = 0 A2 = 0 A1 = 0 A0 = 1 RWB = 0 PGM = 0 JLNK = 1 ROMCE = H ROMOE = H RAMCE = H RAMOE = H RDY = H PGRCS = H INTCS = H PSCCS = L BE = L PD3 = L PD2 = L PD1 = L PD0 = H  */
+0 0 0 1 1 1 0 0 0 1 0 0 1 1 1    H H H H H H H L L L L L H 
+/* A15 = 0 A14_11 = 0 A10_7 = 0 A6 = 1 A5 = 1 A4 = 1 A3 = 0 A2 = 0 A1 = 1 A0 = 0 RWB = 0 PGM = 0 JLNK = 1 ROMCE = H ROMOE = H RAMCE = H RAMOE = H RDY = H PGRCS = H INTCS = H PSCCS = L BE = L PD3 = L PD2 = L PD1 = H PD0 = L  */
+0 0 0 1 1 1 0 0 1 0 0 0 1 1 1    H H H H H H H L L L L H L 
+/* A15 = 0 A14_11 = 0 A10_7 = 0 A6 = 1 A5 = 1 A4 = 1 A3 = 0 A2 = 0 A1 = 1 A0 = 1 RWB = 0 PGM = 0 JLNK = 1 ROMCE = H ROMOE = H RAMCE = H RAMOE = H RDY = H PGRCS = H INTCS = H PSCCS = L BE = L PD3 = L PD2 = L PD1 = H PD0 = H  */
+0 0 0 1 1 1 0 0 1 1 0 0 1 1 1    H H H H H H H L L L L H H 
+/* A15 = 0 A14_11 = 0 A10_7 = 0 A6 = 1 A5 = 1 A4 = 1 A3 = 0 A2 = 1 A1 = 0 A0 = 0 RWB = 0 PGM = 0 JLNK = 1 ROMCE = H ROMOE = H RAMCE = H RAMOE = H RDY = H PGRCS = H INTCS = H PSCCS = L BE = L PD3 = L PD2 = H PD1 = L PD0 = L  */
+0 0 0 1 1 1 0 1 0 0 0 0 1 1 1    H H H H H H H L L L H L L 
+/* A15 = 0 A14_11 = 0 A10_7 = 0 A6 = 1 A5 = 1 A4 = 1 A3 = 0 A2 = 1 A1 = 0 A0 = 1 RWB = 0 PGM = 0 JLNK = 1 ROMCE = H ROMOE = H RAMCE = H RAMOE = H RDY = H PGRCS = H INTCS = H PSCCS = L BE = L PD3 = L PD2 = H PD1 = L PD0 = H  */
+0 0 0 1 1 1 0 1 0 1 0 0 1 1 1    H H H H H H H L L L H L H 
+/* A15 = 0 A14_11 = 0 A10_7 = 0 A6 = 1 A5 = 1 A4 = 1 A3 = 0 A2 = 1 A1 = 1 A0 = 0 RWB = 0 PGM = 0 JLNK = 1 ROMCE = H ROMOE = H RAMCE = H RAMOE = H RDY = H PGRCS = H INTCS = H PSCCS = L BE = L PD3 = L PD2 = H PD1 = H PD0 = L  */
+0 0 0 1 1 1 0 1 1 0 0 0 1 1 1    H H H H H H H L L L H H L 
+/* A15 = 0 A14_11 = 0 A10_7 = 0 A6 = 1 A5 = 1 A4 = 1 A3 = 0 A2 = 1 A1 = 1 A0 = 1 RWB = 0 PGM = 0 JLNK = 1 ROMCE = H ROMOE = H RAMCE = H RAMOE = H RDY = H PGRCS = H INTCS = H PSCCS = L BE = L PD3 = L PD2 = H PD1 = H PD0 = H  */
+0 0 0 1 1 1 0 1 1 1 0 0 1 1 1    H H H H H H H L L L H H H 
+/* A15 = 0 A14_11 = 0 A10_7 = 0 A6 = 1 A5 = 1 A4 = 1 A3 = 1 A2 = 0 A1 = 0 A0 = 0 RWB = 0 PGM = 0 JLNK = 1 ROMCE = H ROMOE = H RAMCE = H RAMOE = H RDY = H PGRCS = H INTCS = H PSCCS = L BE = L PD3 = H PD2 = L PD1 = L PD0 = L  */
+0 0 0 1 1 1 1 0 0 0 0 0 1 1 1    H H H H H H H L L H L L L 
+/* A15 = 0 A14_11 = 0 A10_7 = 0 A6 = 1 A5 = 1 A4 = 1 A3 = 1 A2 = 0 A1 = 0 A0 = 1 RWB = 0 PGM = 0 JLNK = 1 ROMCE = H ROMOE = H RAMCE = H RAMOE = H RDY = H PGRCS = H INTCS = H PSCCS = L BE = L PD3 = H PD2 = L PD1 = L PD0 = H  */
+0 0 0 1 1 1 1 0 0 1 0 0 1 1 1    H H H H H H H L L H L L H 
+/* A15 = 0 A14_11 = 0 A10_7 = 0 A6 = 1 A5 = 1 A4 = 1 A3 = 1 A2 = 0 A1 = 1 A0 = 0 RWB = 0 PGM = 0 JLNK = 1 ROMCE = H ROMOE = H RAMCE = H RAMOE = H RDY = H PGRCS = H INTCS = H PSCCS = L BE = L PD3 = H PD2 = L PD1 = H PD0 = L  */
+0 0 0 1 1 1 1 0 1 0 0 0 1 1 1    H H H H H H H L L H L H L 
+/* A15 = 0 A14_11 = 0 A10_7 = 0 A6 = 1 A5 = 1 A4 = 1 A3 = 1 A2 = 0 A1 = 1 A0 = 1 RWB = 0 PGM = 0 JLNK = 1 ROMCE = H ROMOE = H RAMCE = H RAMOE = H RDY = H PGRCS = H INTCS = H PSCCS = L BE = L PD3 = H PD2 = L PD1 = H PD0 = H  */
+0 0 0 1 1 1 1 0 1 1 0 0 1 1 1    H H H H H H H L L H L H H 
+/* A15 = 0 A14_11 = 0 A10_7 = 0 A6 = 1 A5 = 1 A4 = 1 A3 = 1 A2 = 1 A1 = 0 A0 = 0 RWB = 0 PGM = 0 JLNK = 1 ROMCE = H ROMOE = H RAMCE = H RAMOE = H RDY = H PGRCS = H INTCS = H PSCCS = L BE = L PD3 = H PD2 = H PD1 = L PD0 = L  */
+0 0 0 1 1 1 1 1 0 0 0 0 1 1 1    H H H H H H H L L H H L L 
+/* A15 = 0 A14_11 = 0 A10_7 = 0 A6 = 1 A5 = 1 A4 = 1 A3 = 1 A2 = 1 A1 = 0 A0 = 1 RWB = 0 PGM = 0 JLNK = 1 ROMCE = H ROMOE = H RAMCE = H RAMOE = H RDY = H PGRCS = H INTCS = H PSCCS = L BE = L PD3 = H PD2 = H PD1 = L PD0 = H  */
+0 0 0 1 1 1 1 1 0 1 0 0 1 1 1    H H H H H H H L L H H L H 
+/* A15 = 0 A14_11 = 0 A10_7 = 0 A6 = 1 A5 = 1 A4 = 1 A3 = 1 A2 = 1 A1 = 1 A0 = 0 RWB = 0 PGM = 0 JLNK = 1 ROMCE = H ROMOE = H RAMCE = H RAMOE = H RDY = H PGRCS = H INTCS = L PSCCS = H BE = L PD3 = H PD2 = H PD1 = H PD0 = L  */
+0 0 0 1 1 1 1 1 1 0 0 0 1 1 1    H H H H H H L H L H H H L 
+/* A15 = 0 A14_11 = 0 A10_7 = 0 A6 = 1 A5 = 1 A4 = 1 A3 = 1 A2 = 1 A1 = 1 A0 = 1 RWB = 0 PGM = 0 JLNK = 1 ROMCE = H ROMOE = H RAMCE = H RAMOE = H RDY = H PGRCS = L INTCS = H PSCCS = H BE = L PD3 = H PD2 = H PD1 = H PD0 = H  */
+0 0 0 1 1 1 1 1 1 1 0 0 1 1 1    H H H H H L H H L H H H H 
+/* A15 = 0 A14_11 = 0 A10_7 = 0 A6 = 1 A5 = 1 A4 = 1 A3 = 0 A2 = 0 A1 = 0 A0 = 1 RWB = 1 PGM = 0 JLNK = 1 ROMCE = H ROMOE = H RAMCE = H RAMOE = H RDY = H PGRCS = H INTCS = H PSCCS = L BE = L PD3 = L PD2 = L PD1 = L PD0 = H  */
+0 0 0 1 1 1 0 0 0 1 1 0 1 1 1    H H H H H H H L L L L L H 
+/* A15 = 0 A14_11 = 0 A10_7 = 0 A6 = 1 A5 = 1 A4 = 1 A3 = 0 A2 = 0 A1 = 1 A0 = 0 RWB = 1 PGM = 0 JLNK = 1 ROMCE = H ROMOE = H RAMCE = H RAMOE = H RDY = H PGRCS = H INTCS = H PSCCS = L BE = L PD3 = L PD2 = L PD1 = H PD0 = L  */
+0 0 0 1 1 1 0 0 1 0 1 0 1 1 1    H H H H H H H L L L L H L 
+/* A15 = 0 A14_11 = 0 A10_7 = 0 A6 = 1 A5 = 1 A4 = 1 A3 = 0 A2 = 0 A1 = 1 A0 = 1 RWB = 1 PGM = 0 JLNK = 1 ROMCE = H ROMOE = H RAMCE = H RAMOE = H RDY = H PGRCS = H INTCS = H PSCCS = L BE = L PD3 = L PD2 = L PD1 = H PD0 = H  */
+0 0 0 1 1 1 0 0 1 1 1 0 1 1 1    H H H H H H H L L L L H H 
+/* A15 = 0 A14_11 = 0 A10_7 = 0 A6 = 1 A5 = 1 A4 = 1 A3 = 0 A2 = 1 A1 = 0 A0 = 0 RWB = 1 PGM = 0 JLNK = 1 ROMCE = H ROMOE = H RAMCE = H RAMOE = H RDY = H PGRCS = H INTCS = H PSCCS = L BE = L PD3 = L PD2 = H PD1 = L PD0 = L  */
+0 0 0 1 1 1 0 1 0 0 1 0 1 1 1    H H H H H H H L L L H L L 
+/* A15 = 0 A14_11 = 0 A10_7 = 0 A6 = 1 A5 = 1 A4 = 1 A3 = 0 A2 = 1 A1 = 0 A0 = 1 RWB = 1 PGM = 0 JLNK = 1 ROMCE = H ROMOE = H RAMCE = H RAMOE = H RDY = H PGRCS = H INTCS = H PSCCS = L BE = L PD3 = L PD2 = H PD1 = L PD0 = H  */
+0 0 0 1 1 1 0 1 0 1 1 0 1 1 1    H H H H H H H L L L H L H 
+/* A15 = 0 A14_11 = 0 A10_7 = 0 A6 = 1 A5 = 1 A4 = 1 A3 = 0 A2 = 1 A1 = 1 A0 = 0 RWB = 1 PGM = 0 JLNK = 1 ROMCE = H ROMOE = H RAMCE = H RAMOE = H RDY = H PGRCS = H INTCS = H PSCCS = L BE = L PD3 = L PD2 = H PD1 = H PD0 = L  */
+0 0 0 1 1 1 0 1 1 0 1 0 1 1 1    H H H H H H H L L L H H L 
+/* A15 = 0 A14_11 = 0 A10_7 = 0 A6 = 1 A5 = 1 A4 = 1 A3 = 0 A2 = 1 A1 = 1 A0 = 1 RWB = 1 PGM = 0 JLNK = 1 ROMCE = H ROMOE = H RAMCE = H RAMOE = H RDY = H PGRCS = H INTCS = H PSCCS = L BE = L PD3 = L PD2 = H PD1 = H PD0 = H  */
+0 0 0 1 1 1 0 1 1 1 1 0 1 1 1    H H H H H H H L L L H H H 
+/* A15 = 0 A14_11 = 0 A10_7 = 0 A6 = 1 A5 = 1 A4 = 1 A3 = 1 A2 = 0 A1 = 0 A0 = 0 RWB = 1 PGM = 0 JLNK = 1 ROMCE = H ROMOE = H RAMCE = H RAMOE = H RDY = H PGRCS = H INTCS = H PSCCS = L BE = L PD3 = H PD2 = L PD1 = L PD0 = L  */
+0 0 0 1 1 1 1 0 0 0 1 0 1 1 1    H H H H H H H L L H L L L 
+/* A15 = 0 A14_11 = 0 A10_7 = 0 A6 = 1 A5 = 1 A4 = 1 A3 = 1 A2 = 0 A1 = 0 A0 = 1 RWB = 1 PGM = 0 JLNK = 1 ROMCE = H ROMOE = H RAMCE = H RAMOE = H RDY = H PGRCS = H INTCS = H PSCCS = L BE = L PD3 = H PD2 = L PD1 = L PD0 = H  */
+0 0 0 1 1 1 1 0 0 1 1 0 1 1 1    H H H H H H H L L H L L H 
+/* A15 = 0 A14_11 = 0 A10_7 = 0 A6 = 1 A5 = 1 A4 = 1 A3 = 1 A2 = 0 A1 = 1 A0 = 0 RWB = 1 PGM = 0 JLNK = 1 ROMCE = H ROMOE = H RAMCE = H RAMOE = H RDY = H PGRCS = H INTCS = H PSCCS = L BE = L PD3 = H PD2 = L PD1 = H PD0 = L  */
+0 0 0 1 1 1 1 0 1 0 1 0 1 1 1    H H H H H H H L L H L H L 
+/* A15 = 0 A14_11 = 0 A10_7 = 0 A6 = 1 A5 = 1 A4 = 1 A3 = 1 A2 = 0 A1 = 1 A0 = 1 RWB = 1 PGM = 0 JLNK = 1 ROMCE = H ROMOE = H RAMCE = H RAMOE = H RDY = H PGRCS = H INTCS = H PSCCS = L BE = L PD3 = H PD2 = L PD1 = H PD0 = H  */
+0 0 0 1 1 1 1 0 1 1 1 0 1 1 1    H H H H H H H L L H L H H 
+/* A15 = 0 A14_11 = 0 A10_7 = 0 A6 = 1 A5 = 1 A4 = 1 A3 = 1 A2 = 1 A1 = 0 A0 = 0 RWB = 1 PGM = 0 JLNK = 1 ROMCE = H ROMOE = H RAMCE = H RAMOE = H RDY = H PGRCS = H INTCS = H PSCCS = L BE = L PD3 = H PD2 = H PD1 = L PD0 = L  */
+0 0 0 1 1 1 1 1 0 0 1 0 1 1 1    H H H H H H H L L H H L L 
+/* A15 = 0 A14_11 = 0 A10_7 = 0 A6 = 1 A5 = 1 A4 = 1 A3 = 1 A2 = 1 A1 = 0 A0 = 1 RWB = 1 PGM = 0 JLNK = 1 ROMCE = H ROMOE = H RAMCE = H RAMOE = H RDY = H PGRCS = H INTCS = H PSCCS = L BE = L PD3 = H PD2 = H PD1 = L PD0 = H  */
+0 0 0 1 1 1 1 1 0 1 1 0 1 1 1    H H H H H H H L L H H L H 
+/* A15 = 0 A14_11 = 0 A10_7 = 0 A6 = 1 A5 = 1 A4 = 1 A3 = 1 A2 = 1 A1 = 1 A0 = 0 RWB = 1 PGM = 0 JLNK = 1 ROMCE = H ROMOE = H RAMCE = H RAMOE = H RDY = H PGRCS = H INTCS = L PSCCS = H BE = L PD3 = H PD2 = H PD1 = H PD0 = L  */
+0 0 0 1 1 1 1 1 1 0 1 0 1 1 1    H H H H H H L H L H H H L 
+/* A15 = 0 A14_11 = 0 A10_7 = 0 A6 = 1 A5 = 1 A4 = 1 A3 = 1 A2 = 1 A1 = 1 A0 = 1 RWB = 1 PGM = 0 JLNK = 1 ROMCE = H ROMOE = H RAMCE = H RAMOE = H RDY = H PGRCS = L INTCS = H PSCCS = H BE = L PD3 = H PD2 = H PD1 = H PD0 = H  */
+0 0 0 1 1 1 1 1 1 1 1 0 1 1 1    H H H H H L H H L H H H H 
+
+
+
+/* ---- Revision 06/08: PGM = 1, JLNK = 0 is the debugger pause (RDY low, memories and I/O deselected) ---- */
+/* ROM $8000 read, paused: everything deselected */
+1 1 1 0 0 0 0 0 0 0 1 1 0 1 1    H H H H L H H H H L L L L 
+/* RAM $0000 read, paused */
+0 1 1 0 0 0 0 0 0 0 1 1 0 1 1    H H H H L H H H H L L L L 
+/* $7FFF paused: PGRCS stays high */
+0 0 0 1 1 1 1 1 1 1 1 1 0 1 1    H H H H L H H H H H H H H 
+/* $7FFE paused: INTCS stays high */
+0 0 0 1 1 1 1 1 1 0 1 1 0 1 1    H H H H L H H H H H H H L 
+/* $7FF0 paused: PSCCS stays high */
+0 0 0 1 1 1 0 0 0 0 1 1 0 1 1    H H H H L H H H H L L L L 
+/* ---- PGREN (Page_Register command) ---- */
+/* PGM = 0, JLNK = 0, PGREN = 0, A3..A0 = 0101: PGRCS forced low, page = 5 on PD3..PD0 */
+0 1 1 0 0 0 0 1 0 1 1 0 0 0 1    H H H H L L H H L L H L H 
+/* PGM = 0, JLNK = 1, PGREN = 0: PGRCS forced low, RAM still decoded */
+0 1 1 0 0 0 0 0 0 0 1 0 1 0 1    H H L L H L H H L L L L L 
+/* PGM = 1: PGREN is ignored */
+0 1 1 0 0 0 0 0 0 0 1 1 1 0 1    H H L L H H H H H L L L L 
+/* PGM = 0, JLNK = 0, PGREN = 1, $7FFF latched: no PGRCS strobe */
+0 0 0 1 1 1 1 1 1 1 1 0 0 1 1    H H H H L H H H L H H H H 
+/* PGM = 0, JLNK = 0, RWB = 0 (write level): memories stay deselected */
+0 1 1 0 0 0 0 0 0 0 0 0 0 1 1    H H H H L H H H L L L L L 
+
+/* ---- Revision 09: CPU write cycles (PGM = 1, RWB = 0) select RAM/ROM only while PHI2 = 1 ---- */
+/* RAM $0000 write, PHI2 low: RAM not selected */
+0 1 1 0 0 0 0 0 0 0 0 1 1 1 0    H H H H H H H H H L L L L 
+/* RAM $0000 write, PHI2 high: RAM selected, OE off */
+0 1 1 0 0 0 0 0 0 0 0 1 1 1 1    H H L H H H H H H L L L L 
+/* ROM $8000 write, PHI2 low: ROM not selected */
+1 1 1 0 0 0 0 0 0 0 0 1 1 1 0    H H H H H H H H H L L L L 
+/* ROM $8000 write, PHI2 high: ROM selected, OE off */
+1 1 1 0 0 0 0 0 0 0 0 1 1 1 1    L H H H H H H H H L L L L 
+/* RAM read, PHI2 low: still selected for the whole cycle */
+0 1 1 0 0 0 0 0 0 0 1 1 1 1 0    H H L L H H H H H L L L L 
+/* ROM read, PHI2 low: still selected */
+1 1 1 0 0 0 0 0 0 0 1 1 1 1 0    L L H H H H H H H L L L L 
+/* Programmer RAM write (PGM = 0, JLNK strobe), PHI2 low: selected */
+0 1 1 0 0 0 0 0 0 0 0 0 1 1 0    H H L H H H H H L L L L L 
+/* Programmer ROM write (PGM = 0, JLNK strobe), PHI2 low: selected */
+1 1 1 0 0 0 0 0 0 0 0 0 1 1 0    L H H H H H H H L L L L L 
+/* Programmer idle (PGM = 0, JLNK = 0), RWB = 0: nothing selected */
+0 1 1 0 0 0 0 0 0 0 0 0 0 1 0    H H H H L H H H L L L L L 

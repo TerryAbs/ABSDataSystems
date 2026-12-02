@@ -1,0 +1,116 @@
+%SIGNAL
+PIN  37 =  A0 
+PIN  28 =  A1 
+PIN  29 =  A2 
+PIN  31 =  A3 
+PIN  33 =  A4 
+PIN  34 =  A5 
+PIN  36 =  A6 
+PIN  27 =  A15 
+PIN  40 =  A10_A7 
+PIN  39 =  A14_A11 
+PIN  12 =  BE 
+PIN  25 =  Int_Cntrl_CS 
+PIN  19 =  PCS_D0 
+PIN  18 =  PCS_D1 
+PIN  17 =  PCS_D2 
+PIN  16 =  PCS_D3 
+PIN   8 =  PGM_Mode 
+PIN   6 =  PGR_CS 
+PIN  14 =  PSC_Cntr_CS 
+PIN  20 =  RAM_nCE 
+PIN  21 =  RAM_nOE 
+PIN   4 =  RBW 
+PIN  11 =  RDY 
+PIN  24 =  ROM_nCE 
+PIN  26 =  ROM_nOE 
+%END
+
+%FIELD
+%END
+
+%EQUATION
+BE =>
+    PGM_Mode
+
+Int_Cntrl_CS =>
+    !PGM_Mode
+  # A15
+  # A14_A11
+  # A10_A7
+  # !A6
+  # !A5
+  # !A4
+  # !A3
+  # !A2
+  # !A1
+  # A0
+
+PCS_D0 =>
+    A0
+
+PCS_D1 =>
+    A1
+
+PCS_D2 =>
+    A2
+
+PCS_D3 =>
+    A3
+
+PGR_CS =>
+    !PGM_Mode
+  # A15
+  # A14_A11
+  # A10_A7
+  # !A6
+  # !A5
+  # !A4
+  # !A3
+  # !A2
+  # !A1
+  # !A0
+
+PSC_Cntr_CS =>
+    !PGM_Mode
+  # A15
+  # A14_A11
+  # A10_A7
+  # !A6
+  # !A5
+  # !A4
+  # !Int_Cntrl_CS
+  # !PGR_CS
+
+RAM_nCE =>
+    !PGM_Mode
+  # A15
+  # !Int_Cntrl_CS
+  # !PGR_CS
+  # !PSC_Cntr_CS
+
+RAM_nOE =>
+    !PGM_Mode
+  # A15
+  # !Int_Cntrl_CS
+  # !PGR_CS
+  # !PSC_Cntr_CS
+  # !RBW
+
+RDY =>
+    PGM_Mode
+
+ROM_nCE =>
+    !A15
+
+ROM_nCE.oe  =>
+    PGM_Mode
+
+ROM_nOE =>
+    !A15
+  # !RBW
+
+ROM_nOE.oe  =>
+    PGM_Mode
+
+%END

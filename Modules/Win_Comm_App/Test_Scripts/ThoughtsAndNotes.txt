@@ -1,0 +1,18 @@
+Communication ideas once we get to the CPU World
+
+DataGram Struct for Packet transferr
+
+#define BufferSize 250 // 255 - 4 bytes (header cmd + size) + crc + 1 extra
+
+struct structHeader
+{
+	char Cmd;
+	char Size;		// Which is the size of the buffer
+};
+
+struct DataGram
+{
+	structHeader header;
+	char buffer[BufferSize];
+	int crc;
+};

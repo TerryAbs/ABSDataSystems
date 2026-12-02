@@ -1,0 +1,221 @@
+LISTING FOR LOGIC DESCRIPTION FILE: ATF1502_PLCC_V2.pld              Page 1
+
+CUPL(WM): Universal Compiler for Programmable Logic
+Version 5.0a Serial# MW-10400000
+Copyright (c) 1983, 1998 Logical Devices, Inc.
+Created Sat Nov 21 12:48:12 2026
+
+  1:Name     ATF1502_3Mode_Short ;
+  2:PartNo   00 ;
+  3:Date     11/21/2026 ;
+  4:Revision 09 ;
+  5:Designer Terry D. Schevker ;
+  6:Company  ABS Data Systems, Inc ;
+  7:Assembly None ;
+  8:Location  ;
+  9:Device   f1502ispplcc44 ;
+ 10:
+ 11:/*
+ 12:   ATF1502 CPLD glue logic for W65C02 CPU board
+ 13:
+ 14:   This version uses short CUPL signal names so the WinCUPL / CSIM
+ 15:   text waveform output is easier to read.
+ 16:
+ 17:   Original schematic-name mapping:
+ 18:
+ 19:      JLNK      = JLink_Mode
+ 20:      RWB       = RWB
+ 21:
+ 22:      PGM       = PGM_Mode
+ 23:
+ 24:      A15       = A15
+ 25:      A0..A6    = A0..A6
+ 26:      A14_11    = A14_A11    low when A14..A11 are all high
+ 27:      A10_7     = A10_A7     low when A10..A7 are all high
+ 28:
+ 29:      PGRCS     = PGR_CS
+ 30:      RDY       = RDY
+ 31:      BE        = BE
+ 32:      PSCCS     = PSC_Cntr_CS
+ 33:      PD3..PD0  = PCS_D3..PCS_D0
+ 34:      RAMCE     = RAM_nCE
+ 35:      RAMOE     = RAM_nOE
+ 36:      ROMCE     = ROM_nCE
+ 37:      INTCS     = Int_Cntrl_CS
+ 38:      ROMOE     = ROM_nOE
+ 39:
+ 40:   Operating modes (Revision 08 and later):
+ 41:
+ 42:      PGM JLNK  Mode               CPU                    Memory + I/O selects
+ 43:       1   1    Normal             runs, owns the bus     decode CPU address
+ 44:       1   0    Debug pause        RDY low, drives bus    all off (programmer
+ 45:                                                          reads A0-A15)
+ 46:       0   0    Programmer idle    high impedance (BE)    all off (address is
+ 47:                                                          being set up)
+ 48:       0   1    Programmer access  high impedance (BE)    decode programmer
+ 49:                                                          address (strobe)
+ 50:
+ 51:   JLNK is the chip-select enable for RAM, ROM and the I/O devices (PSC,
+ 52:   Interrupt Controller, Page Register) in every mode. Rev 07 let the I/O
+ 53:   selects follow the address with JLNK low; the Interrupt Controller then
+
+LISTING FOR LOGIC DESCRIPTION FILE: ATF1502_PLCC_V2.pld              Page 2
+
+CUPL(WM): Universal Compiler for Programmable Logic
+Version 5.0a Serial# MW-10400000
+Copyright (c) 1983, 1998 Logical Devices, Inc.
+Created Sat Nov 21 12:48:12 2026
+
+ 54:   drove D0-D3 while the programmer loaded the next address, so Rev 08
+ 55:   restores the Rev 06 gating.
+ 56:
+ 57:   Rev 09: CPU write cycles are qualified by PHI2. The RAM/ROM write
+ 58:   enables are wired directly to RWB on the CPU board, so with only RWB the
+ 59:   write stayed active across back-to-back write cycles while the address
+ 60:   changed, writing stale data to transient addresses (seen as a corrupted
+ 61:   $01FF during the NMI push sequence). With PGM = 1 a write now selects
+ 62:   RAM/ROM only while PHI2 is high, so each write ends on the PHI2 falling
+ 63:   edge. PHI2 comes from a wire between the CPU's PHI2 clock input and CPLD
+ 64:   pin 41 (the former spare PCZ80 pin); pin 43 stays the CPLD_Clock input
+ 65:   from jumper P8. Programmer writes (PGM = 0) are unchanged and still use
+ 66:   the JLNK strobe.
+ 67:
+ 68:   Bus ownership and memory access:
+ 69:
+ 70:   PGM = 1: CPU owns the address/data/RWB bus. JLNK = 1 (normal) enables memory
+ 71:            and I/O decoding; JLNK = 0 (debugger pause: RDY low) deselects RAM,
+ 72:            ROM and the I/O chip selects so the programmer can read A0-A15
+ 73:            through its own buffer without a data-bus conflict.
+ 74:   PGM = 0: Peripheral Programmer owns the address/data/RWB bus. JLNK = 1
+ 75:            enables decoded RAM/ROM/I-O access; JLNK = 0 deselects them.
+ 76:            PGREN = 0 forces PGRCS low so the Page Controller latches A0-A3
+ 77:            as the new page (Page_Register command).
+ 78:   RWB = 1 enables the selected memory output; RWB = 0 is a write cycle.
+ 79:   RAM/ROM write-enable pins are driven directly by RWB on the CPU board,
+ 80:   so their chip selects must remain inactive when memory access is disabled.
+ 81:
+ 82:   Memory map, CPU-visible:
+ 83:      0x0000 - 0x7FEF : RAM
+ 84:      0x7FF0 - 0x7FFD : Peripheral Select Controller
+ 85:      0x7FFE          : Interrupt Controller
+ 86:      0x7FFF          : Page Register
+ 87:      0x8000 - 0xFFFF : ROM
+ 88:*/
+ 89:
+ 90:/* *************** INPUT PINS *********************/
+ 91:PIN 1  = PGREN;       /* GCLR/I pin used as input. 1=normal, 0=force PGRCS low when PGM=0 */
+ 92:PIN 2  = JLNK;      /* JLink_Mode */
+ 93:PIN 4  = RWB;         /* RBW / CPU RWB. 1=read, 0=write */
+ 94:
+ 95:/* not used at this time. maybe in future concepts */
+ 96:/* These pins were change to Sync and NMIB*/
+ 97:/* So they could be used in Jlink mode to know when the process has started an opcode cycle*/
+ 98:/* And for debuging when we need to read the CPU's Registers using the NMIB interrupt.*/
+ 99:
+100:PIN 8  = PGM;         /* PGM_Mode. 1=normal CPU mode, 0=programmer/debugger mode */
+101:
+102:/* Addressing */
+103:PIN 27 = A15;
+104:PIN 28 = A1;
+105:PIN 29 = A2;
+106:PIN 31 = A3;
+107:PIN 33 = A4;
+
+LISTING FOR LOGIC DESCRIPTION FILE: ATF1502_PLCC_V2.pld              Page 3
+
+CUPL(WM): Universal Compiler for Programmable Logic
+Version 5.0a Serial# MW-10400000
+Copyright (c) 1983, 1998 Logical Devices, Inc.
+Created Sat Nov 21 12:48:12 2026
+
+108:PIN 34 = A5;
+109:PIN 36 = A6;
+110:PIN 37 = A0;
+111:PIN 39 = A14_11;      /* A14_A11: low when A14..A11 are all high */
+112:PIN 40 = A10_7;       /* A10_A7: low when A10..A7 are all high */
+113:
+114:/* Rev 09: the former spare PCZ80 pin carries the CPU's PHI2 (wire on the CPU board) */
+115:PIN 41 = PHI2;        /* CPU PHI2 clock, used to qualify CPU write cycles */
+116:
+117:/*PIN 43 = CPLDCLK;   Setup as an option input clock if needed to drive state machine */
+118:
+119:/* *************** OUTPUT PINS *********************/
+120:PIN 9  = PGRCS;       /* PGR_CS / Page Register CS, active low */
+121:PIN 11 = RDY;
+122:PIN 12 = BE;
+123:PIN 14 = PSCCS;       /* PSC_Cntr_CS, active low */
+124:PIN 16 = PD3;         /* PCS_D3 */
+125:PIN 17 = PD2;         /* PCS_D2 */
+126:PIN 18 = PD1;         /* PCS_D1 */
+127:PIN 19 = PD0;         /* PCS_D0 */
+128:PIN 20 = RAMCE;       /* RAM_nCE, active low */
+129:PIN 21 = RAMOE;       /* RAM_nOE, active low */
+130:PIN 24 = ROMCE;       /* ROM_nCE, active low */
+131:PIN 25 = INTCS;       /* Int_Cntrl_CS, active low */
+132:PIN 26 = ROMOE;       /* ROM_nOE, active low */
+133:
+134:/* *************** ADDRESS DECODE *********************/
+135:/* I/O chip selects use the same enable as memory (JLNK), so address
+136:   changes while the programmer latches A0-A15 cannot strobe them. */
+137:IOEN = JLNK;
+138:
+139:/* 0x7FF0 - 0x7FFF */
+140:IOPG = !A15 & !A14_11 & !A10_7 & A6 & A5 & A4;
+141:
+142:/* 0x7FFE */
+143:INTCS = !(IOEN & IOPG & A3 & A2 & A1 & !A0);
+144:
+145:/* 0x7FFF */
+146:PGRCS = !((IOEN & IOPG & A3 & A2 & A1 & A0) # (!PGM & !PGREN));
+147:
+148:/* 0x7FF0 - 0x7FFD */
+149:PSCCS = !(IOEN & IOPG & !(A3 & A2 & A1));
+150:
+151:/* PSC address/data select lines */
+152:PD3 = A3;
+153:PD2 = A2;
+154:PD1 = A1;
+155:PD0 = A0;
+156:
+157:
+158:/* *************** CPU CONTROL *********************/
+159:/* BE is used to place the CPU in High Inpedance state essentially removing it from the circuty */
+160:BE  = PGM;
+161:
+
+LISTING FOR LOGIC DESCRIPTION FILE: ATF1502_PLCC_V2.pld              Page 4
+
+CUPL(WM): Universal Compiler for Programmable Logic
+Version 5.0a Serial# MW-10400000
+Copyright (c) 1983, 1998 Logical Devices, Inc.
+Created Sat Nov 21 12:48:12 2026
+
+162:/* Rdy line is meant to delay the processor from executing code. Something we want in JLink Mode */
+163:RDY = JLNK;
+164:
+165:/* JLNK is the memory enable in every mode (it is high in normal CPU mode).
+166:   PGM = 1, JLNK = 0 pauses the CPU (RDY) and frees the data bus. */
+167:MEMEN = JLNK;
+168:
+169:/* Write qualification (Rev 09): when the CPU owns the bus (PGM = 1) a write
+170:   cycle (RWB = 0) selects memory only while PHI2 is high. Reads, and all
+171:   programmer accesses (PGM = 0, strobed by JLNK), are not affected. */
+172:WREN = RWB # PHI2 # !PGM;
+173:
+174:/* RAM control */
+175:/* 0x0000 - 0x7FEF */
+176:
+177:RAMD = !A15 & !IOPG;
+178:RAMCE = !(MEMEN & RAMD & WREN);
+179:RAMOE = !(MEMEN & RWB & RAMD);
+180:
+181:
+182:/* 0x8000 - 0xFFFF */
+183:ROMD = A15;
+184:ROMCE = !(MEMEN & ROMD & WREN);
+185:ROMOE = !(MEMEN & RWB & ROMD);
+186:
+187:
+
+
+

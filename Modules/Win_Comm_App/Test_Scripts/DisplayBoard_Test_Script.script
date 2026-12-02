@@ -1,0 +1,99 @@
+# This is a test Script for testing the Graphics Display board via the CPU_Board_Emulator hardware.
+# Script Language
+
+# The pound character is used for comments
+# The Exclamation character is used to by the script language processor for specialized commands.
+# Example: !Delay 100 (is in seconds)
+# See source code for a more detailed list of commands.
+
+GetDeviceType
+!delay 1
+
+txtSetCursor 0 0
+txtPrint 0123456789ABCDEF
+!delay 1
+txtSetCursor 1 0
+!delay 1
+txtPrint ABCDEFGHIGHLMNOP
+# Arg 1 is line number 0, 1. Arg 2 is counter that is used to count down until next rotation. delay value of 0 stops the rotation.
+txtRotateLeft 0 1000
+!delay 1
+txtRotateRight 1 1500
+!delay 1
+
+# Commands with the ~ and commands where we parse, replace the argument and send on to the device.
+# Now is replaced with the current time and date.
+~SetTime Now
+# This commands send on the time and 2, and replaces the now with current time + 90 seconds
+!delay 1
+
+#These are the test commands for LCD_1602 Text Display.
+
+
+#These are the test commands for LCD_NHD_12864AZ Graphics Display.
+GetRows
+!delay 1
+GetCols
+!delay 1
+GetColums
+!delay 1
+GetLines
+!delay 1
+ClearScreen
+!delay 1
+FillBackground 22
+!delay 1
+Printat 1 2 0 0 "Terry Schevker"
+!delay 1
+Printat 10 2 0 1 "Terry Schevker"
+!delay 1
+Printat 20 2 0 2 "Terry Schevker"
+!delay 1
+ClearScreen
+!delay 1
+DrawBox 0 0 10 10
+!delay 1
+DrawBox 10 10 20 20 
+!delay 1
+DrawBox 20 20 63 127 
+!delay 1
+ShowClock 1
+!delay 1
+# Row, Reversed Vide0, Font, Text
+PrintCentered 15 0 0 "Line 5"
+!delay 1
+# SRow, ERow Col
+DrawVLine 0 63 120
+!delay 1
+# SRow, sCol eCol
+DrawHLine 63 0 127
+!delay 1
+
+
+
+// 2 line Text Display 
+
+txtClearScreen
+!delay 1
+txtGetMaxCol 
+!delay 1
+txtGetMaxRow
+!delay 1
+txtPrintAt 1 10 A
+!delay 1
+txtSetCursor 0 0
+!delay 1
+txtPrint 0123456789ABCDEF
+!delay 1
+txtSetCursor 1 0
+!delay 1
+txtPrint ABCDEFGHIGHLMNOP
+!delay 1
+# Arg 1 is line number 0, 1. Arg 2 is counter that is used to count down until next rotation. delay value of 0 stops the rotation.
+txtRotateLeft 0 1000
+!delay 1
+txtRotateRight 1 1500
+!delay 1
+
+
+

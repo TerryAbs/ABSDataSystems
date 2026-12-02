@@ -1,0 +1,10 @@
+{
+    "cmake.configureOnOpen": true,
+    "cmake.generator": "Ninja",
+    "cmake.buildDirectory": "${workspaceFolder}/build",
+    "files.associations": {
+        "*.inc": "c",
+        "*.asm": "asm"
+    },
+    "svn.ignoreMissingSvnWarning": true
+}
